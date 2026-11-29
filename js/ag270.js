@@ -4112,17 +4112,19 @@ class Cell {
                             _0x2c5c7d || _0x222c9e
                         )
                     ) {
-                        gameCtx.save();
-                        gameCtx.arc(_0x1b2b2f, _0x52fc0c, this.strokeSize, 0, 2 * Math.PI, false);
-                        gameCtx.lineWidth = 0.01 * this.strokeSize;
-                        gameCtx.strokeStyle = 'red';
-                        gameCtx.moveTo(_0x1b2b2f, _0x52fc0c);
-                        let ox = this.hx - this.x;
-                        let oy = this.hy - this.y;
-                        const scale = this.strokeSize / Math.sqrt(ox * ox + oy * oy);
-                        gameCtx.lineTo(_0x1b2b2f + scale * ox, _0x52fc0c + scale * oy);
-                        gameCtx.stroke();
-                        gameCtx.restore();
+                        if (debug) {
+                            gameCtx.save();
+                            gameCtx.arc(_0x1b2b2f, _0x52fc0c, this.strokeSize, 0, 2 * Math.PI, false);
+                            gameCtx.lineWidth = 0.01 * this.strokeSize;
+                            gameCtx.strokeStyle = 'red';
+                            gameCtx.moveTo(_0x1b2b2f, _0x52fc0c);
+                            let ox = this.hx - this.x;
+                            let oy = this.hy - this.y;
+                            const scale = this.strokeSize / Math.sqrt(ox * ox + oy * oy);
+                            gameCtx.lineTo(_0x1b2b2f + scale * ox, _0x52fc0c + scale * oy);
+                            gameCtx.stroke();
+                            gameCtx.restore();
+                        }
 
                         if (this.textDrawn || _0x164fe5 == this) {
                             if (!_0x33867d) {
