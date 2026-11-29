@@ -1203,7 +1203,7 @@ var _0x1fc846 = false;
 var lastSpawn = 0;
 var _0x57f39f = false;
 var _0x357e04 = true;
-var _0x3f104e = 0;
+var isGoldMember = 0;
 var moderator_level = 0;
 var _0x6dd07a = 0;
 var _0x51e494 = {};
@@ -1374,18 +1374,17 @@ function _0x3169a6(_0x4dc13e) {
                 } else {
                     $("#contextPlayerSkin").css("background-image", '');
                 }
-                for (var _0x5673e8 = 1; _0x5673e8 <= 5; _0x5673e8++) {
-                    if (_0x5c09e8.wears && gameSettings.sWearables && _0x5673e8 <= _0x5c09e8.wears.length) {
-                        var _0x77372b = _0x5c09e8.wears[_0x5673e8 - 1];
-                        var _0x37c0a3 = wearableClasses[_0x77372b.wearArea] || '';
-                        try {
-                            $("#contextPlayerWear" + _0x5673e8).css("background-image", "url(wearables/" + _0x77372b.wearId.toString() + "_lo.png?v=" + wearablesApiVersion + ")").removeClass("center top bottom left right max".replace(_0x37c0a3, '')).addClass(_0x37c0a3).show();
-                        } catch (_0x343cc0) {
-                            console.log("ERROR IN wear.wearId.toString()");
-                            console.log(_0x343cc0);
-                        }
+                for (let i = 1; i <= 5; i++) {
+                    if (_0x5c09e8.wears && gameSettings.sWearables && i <= _0x5c09e8.wears.length) {
+                        const wearable = _0x5c09e8.wears[i - 1];
+                        const area = wearableClasses[wearable.wearArea] || '';
+                        $("#contextPlayerWear" + i)
+                            .css("background-image", `url(wearables/${wearable.wearId}_lo.png?v=${wearablesApiVersion})`)
+                            .removeClass("center top bottom left right max".replace(area, ''))
+                            .addClass(area)
+                            .show();
                     } else {
-                        $("#contextPlayerWear" + _0x5673e8).css("background-image", '').hide();
+                        $("#contextPlayerWear" + i).css("background-image", '').hide();
                     }
                 }
                 $("#contextPlayerName").text(_0x5c09e8.name || "Agma.io Player").css("color", _0x5c09e8.name && 1 < _0x5c09e8.colorIndexName ? nicknameColors[_0x5c09e8.colorIndexName] : '').removeClass("gold black");
@@ -1551,9 +1550,9 @@ function _0xe6d81(_0x3d27c7) {
         contextStealMinions: 6
     };
     _0x19fdd4 = _0x4e527b;
-    _0x2fd022 = `<div style="padding:5px;font-weight:bold;font-size: 15px;"><li class="contextmenu-item"><p style="color: #ffc601; opacity: 1; text-shadow: 0px 0px 3px rgb(66, 133, 244);font-size: 15px;"><img src="img/icons/thief.png"  style="width: 30px; vertical-align: middle; margin-right: 10px;">Thieving Level: ${_0x3d27c7.thievingLevel}/99</p></li><li class="contextmenu-item"><div class="xp-bar-thieving-container" style="width: 100%; border-radius: 5px; margin: 5px 0;background: linear-gradient(to bottom, #121212 50%, #000000 50%);border:1px #4b15b8 solid;box-shadow: 0px 0px 20px -2px #315ebf;"><div class="xp-bar-thieving" style="height: 10px; background-color: #6f3eff; border-radius: 5px;width: ${_0x3d27c7.thievingXp / _0x3d27c7.thievingXpForNextLevel * 100}%;text-align: center; border: 1px #414d63 solid; background: linear-gradient(to bottom, #6f3eff 50%, #5e3eff 50%); font-weight: bold; color: #e2ff72; box-shadow: 0px 0px 20px -2px #315ebf; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;">${(_0x3d27c7.thievingXp / _0x3d27c7.thievingXpForNextLevel * 100).toFixed(1)}%</div></div></li><hr><li id="contextThievingInfo" class="contextmenu-item enabled"><img src="img/icons/info.png" style="width: 30px; vertical-align: middle; margin-right: 10px;">Information</li><hr>`;
+    _0x2fd022 = `<div style="padding:5px;font-weight:bold;font-size:15px;"><li class="contextmenu-item"><p style="color:#ffc601;opacity:1;text-shadow:0px 0px 3px rgb(66, 133, 244);font-size:15px;"><img src="img/icons/thief.png"  style="width:30px;vertical-align:middle;margin-right:10px;">Thieving Level: ${_0x3d27c7.thievingLevel}/99</p></li><li class="contextmenu-item"><div class="xp-bar-thieving-container" style="width:100%;border-radius:5px;margin:5px 0;background:linear-gradient(to bottom, #121212 50%, #000000 50%);border:1px #4b15b8 solid;box-shadow:0px 0px 20px -2px #315ebf;"><div class="xp-bar-thieving" style="height:10px;background-color:#6f3eff;border-radius:5px;width:${_0x3d27c7.thievingXp / _0x3d27c7.thievingXpForNextLevel * 100}%;text-align:center;border:1px #414d63 solid;background:linear-gradient(to bottom, #6f3eff 50%, #5e3eff 50%);font-weight:bold;color:#e2ff72;box-shadow:0px 0px 20px -2px #315ebf;text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;">${(_0x3d27c7.thievingXp / _0x3d27c7.thievingXpForNextLevel * 100).toFixed(1)}%</div></div></li><hr><li id="contextThievingInfo" class="contextmenu-item enabled"><img src="img/icons/info.png" style="width:30px;vertical-align:middle;margin-right:10px;">Information</li><hr>`;
     const stealCooldowns = _0x548e1b();
-    const item = (levelRequired, name, image) => `<li id="contextSteal${name}" class="contextmenu-item ${levelRequired <= _0x51e494.thievingLevel ? 'enabled' : 'disabled'}"><p style="margin: 0; font-size: 15px;"><img src="img/icons/steal_${image}.png" style="width: 30px; vertical-align: middle; margin-right: 10px;">Steal ${name}${levelRequired > _0x51e494.thievingLevel ? ` (lvl ${levelRequired} required)` : ''}${stealCooldowns[name.toLowerCase()] || ''}</p></li><hr>`;
+    const item = (levelRequired, name, image) => `<li id="contextSteal${name}" class="contextmenu-item ${levelRequired <= _0x51e494.thievingLevel ? 'enabled' : 'disabled'}"><p style="margin:0;font-size:15px;"><img src="img/icons/steal_${image}.png" style="width:30px;vertical-align:middle;margin-right:10px;">Steal ${name}${levelRequired > _0x51e494.thievingLevel ? ` (lvl ${levelRequired} required)` : ''}${stealCooldowns[name.toLowerCase()] || ''}</p></li><hr>`;
     $("#contextSubMenu > ul").html(_0x2fd022
         + item(0, 'Mass', 'mass')
         + item(20, 'Coins', 'coins')
@@ -1709,8 +1708,8 @@ function _0x460313() {
                     var _0x392bfc = "contextUnmute" + _0x3577b3.toString();
                     _0x5e3793 += "<li id=\"" + _0x392bfc + "\" class=\"contextmenu-item enabled\"><p></p></li>";
                 }
-                _0x5e3793 = _0x5e3793 + "<hr>" + "<li id=\"contextUnmuteAll\" class=\"contextmenu-item enabled\"><p>Unmute All</p></li>";
-                _0x19fdd4.G = null;
+                _0x5e3793 = _0x5e3793 + "<hr><li id=\"contextUnmuteAll\" class=\"contextmenu-item enabled\"><p>Unmute All</p></li>";
+                _0x19fdd4.contextUnmuteAll = null;
                 $("#contextSubMenu > ul").html(_0x5e3793);
                 for (_0x3577b3 = 0; _0x3577b3 < _0x5e5c13.length; _0x3577b3++) {
                     var _0x38d2b8 = _0x5e5c13[_0x3577b3];
@@ -1757,11 +1756,11 @@ function _0x460313() {
                 _0x19fdd4 = {};
                 _0x628eb5 = 0;
                 _0x5e3793 = '';
-                _0x2871e8($("#settingPage1 label:not(.touch-setting) input[type=\"checkbox\"]"));
-                _0x2871e8($("#userSettings .settings-green input[type=\"checkbox\"]"));
-                _0x2871e8($("#userSettings .settings-gold input[type=\"checkbox\"]"));
-                _0x2871e8($("#userSettings .settings-orange input[type=\"checkbox\"]:not(:disabled)"));
-                _0x5e3793 += "<hr><li id=\"contextSettingControls\" class=\"contextmenu-item enabled\"><p> Controls...</p></li>";
+                _0x2871e8($('#settingPage1 label:not(.touch-setting) input[type="checkbox"]'));
+                _0x2871e8($('#userSettings .settings-green input[type="checkbox"]'));
+                _0x2871e8($('#userSettings .settings-gold input[type="checkbox"]'));
+                _0x2871e8($('#userSettings .settings-orange input[type="checkbox"]:not(:disabled)'));
+                _0x5e3793 += '<hr><li id="contextSettingControls" class="contextmenu-item enabled"><p> Controls...</p></li>';
                 $("#contextSubMenu > ul").html(_0x5e3793);
                 $("#contextSubMenu").addClass("compact");
                 _0x337253(_0x1f7dac);
@@ -1771,12 +1770,12 @@ function _0x460313() {
                     if ('' != _0x5e3793 && _0x45dc63.length) {
                         _0x5e3793 += "<hr>";
                     }
-                    for (var _0x59b7b2 = 0; _0x59b7b2 < _0x45dc63.length; _0x59b7b2++) {
-                        var _0x295ebf = _0x45dc63.eq(_0x59b7b2);
+                    for (var i = 0; i < _0x45dc63.length; i++) {
+                        var _0x295ebf = _0x45dc63.eq(i);
                         var _0x3b7ddc = _0x295ebf.is(":checked");
                         var _0x4bafb5 = _0x295ebf.is(":disabled");
                         var _0x5f1bed = _0x295ebf.next("span").html() || " ";
-                        var _0x2e30cb = "contextSetting" + (_0x628eb5 + _0x59b7b2).toString();
+                        var _0x2e30cb = "contextSetting" + (_0x628eb5 + i).toString();
                         _0x19fdd4[_0x2e30cb] = _0x295ebf;
                         _0x5e3793 += "<li id=\"" + _0x2e30cb + "\" class=\"contextmenu-item " + (_0x4bafb5 ? '' : "enabled") + "\">" + (_0x3b7ddc ? "<div class=\"context-icon context-icon-checked\"></div>" : '') + "<p>" + _0x5f1bed + "</p></li>";
                         if ("cCustomBack" == _0x295ebf[0].id) {
@@ -1786,10 +1785,6 @@ function _0x460313() {
                     _0x628eb5 += _0x45dc63.length;
                 }
             case "contextEmotes":
-                _0x5e3793 = "<div style=\"display:flex;margin: 0 auto;\">";
-                _0x5e3793 = (_0x5e3793 = (_0x5e3793 += "<li id=\"contextEmoteHearts\" style=\"margin: 0 auto;border: 1px solid #f0ad4e;padding: 3px;border-radius: 5px;\" class=\"contextmenu-item enabled\"><p style=\" background-image: url(&quot;./emotes/1f60d.png&quot;); background-size: contain; background-repeat: no-repeat; width: 20px; height: 20px; margin: 0 auto; \"></p></li>") + "<li id=\"contextEmoteWave\" style=\"margin: 0 auto;border: 1px solid #337ab7;padding: 3px;border-radius: 5px;\" class=\"contextmenu-item enabled\"><p style=\" background-image: url(&quot;./emotes/1f44b.png&quot;); background-size: contain; background-repeat: no-repeat; width: 20px; height: 20px; margin: 0 auto; \"></p></li>" + "<li id=\"contextEmoteWacky\" style=\"margin: 0 auto;border: 1px solid #337ab7;padding: 3px;border-radius: 5px;\" class=\"contextmenu-item enabled\"><p style=\" background-image: url(&quot;./emotes/1f61c.png&quot;); background-size: contain; background-repeat: no-repeat; width: 20px; height: 20px; margin: 0 auto; \"></p></li>") + "<li id=\"contextEmoteExplohead\" style=\"margin: 0 auto;border:1px solid #ae12c4;padding: 3px;border-radius: 5px;;\" class=\"contextmenu-item enabled\"><p style=\" background-image: url(&quot;./emotes/1f61cd.png&quot;); background-size: contain; background-repeat: no-repeat; width: 20px; height: 20px; margin: 0 auto; \"></p></li>" + "</div>";
-                _0x392bfc = "<div style=\"display:flex;margin: 0 auto;\">";
-                _0x392bfc = (_0x392bfc = (_0x392bfc += "<li id=\"contextEmoteThrowup\" style=\"margin: 0 auto;border: 1px solid #f0ad4e;padding: 3px;border-radius: 5px;\" class=\"contextmenu-item enabled\"><p style=\" background-image: url(&quot;./emotes/throwup.png&quot;); background-size: contain; background-repeat: no-repeat; width: 20px; height: 20px; margin: 0 auto; \"></p></li>") + "<li id=\"contextEmoteTearsJoy\" style=\"margin: 0 auto;border: 1px solid #f0ad4e;padding: 3px;border-radius: 5px;\" class=\"contextmenu-item enabled\"><p style=\" background-image: url(&quot;./emotes/tearsjoy.png&quot;); background-size: contain; background-repeat: no-repeat; width: 20px; height: 20px; margin: 0 auto; \"></p></li>" + "<li id=\"contextEmoteHotFace\" style=\"margin: 0 auto;border: 1px solid #f0ad4e;padding: 3px;border-radius: 5px;\" class=\"contextmenu-item enabled\"><p style=\" background-image: url(&quot;./emotes/hotface.png&quot;); background-size: contain; background-repeat: no-repeat; width: 20px; height: 20px; margin: 0 auto; \"></p></li>") + "<li id=\"contextEmoteNono\" style=\"margin: 0 auto;border: 1px solid #f0ad4e;padding: 3px;border-radius: 5px;\" class=\"contextmenu-item enabled\"><p style=\" background-image: url(&quot;./emotes/nonu.png&quot;); background-size: contain; background-repeat: no-repeat; width: 20px; height: 20px; margin: 0 auto; \"></p></li>" + "</div>";
                 var _0x3127d7 = {
                     contextEmoteHearts: 32,
                     contextEmoteWave: 30,
@@ -1805,7 +1800,8 @@ function _0x460313() {
                     contextEmoteNono: 47
                 };
                 _0x19fdd4 = _0x3127d7;
-                $("#contextSubMenu > ul").html(_0x5e3793 + _0x392bfc + "<div style=\"display:flex;margin: 0 auto;\"><li id=\"contextEmoteAngryPumpkin\" style=\"margin: 0 auto;border: 1px solid #f0ad4e;padding: 3px;border-radius: 5px;\" class=\"contextmenu-item enabled\"><p style=\" background-image: url(&quot;./emotes/angry_emote3.png&quot;); background-size: contain; background-repeat: no-repeat; width: 20px; height: 20px; margin: 0 auto; \"></p></li><li id=\"contextEmoteScaredPumpkin\" style=\"margin: 0 auto;border: 1px solid #f0ad4e;padding: 3px;border-radius: 5px;\" class=\"contextmenu-item enabled\"><p style=\" background-image: url(&quot;./emotes/scared_emote.png&quot;); background-size: contain; background-repeat: no-repeat; width: 20px; height: 20px; margin: 0 auto; \"></p></li><li id=\"contextEmoteYawnPumpkin\" style=\"margin: 0 auto;border: 1px solid #f0ad4e;padding: 3px;border-radius: 5px;\" class=\"contextmenu-item enabled\"><p style=\" background-image: url(&quot;./emotes/yawn_emote.png&quot;); background-size: contain; background-repeat: no-repeat; width: 20px; height: 20px; margin: 0 auto; \"></p></li></div><div style=\"display:flex;margin: 0 auto;\"><li id=\"contextEmoteExplode\" style=\"margin: 0 auto;border:1px solid #b3b3b3;padding: 3px;border-radius: 5px; opacity:0.5;\" class=\"contextmenu-item enabled\"><p style=\" background-image: url(&quot;./emotes/1f4a5.png&quot;); background-size: contain; background-repeat: no-repeat; width: 20px; height: 20px; margin: 0 auto; \"></p></li></div>");
+                const makeEmote = (id, color, icon) => `<li id="contextEmote${id}" style="margin:0 auto;border:1px solid ${color};padding:3px;border-radius:5px;" class="contextmenu-item enabled"><p style="background-image:url(&quot;./emotes/${icon}.png&quot;);background-size:contain;background-repeat:no-repeat;width:20px;height:20px;margin:0 auto;"></p></li>`;
+                $("#contextSubMenu > ul").html(`<div style="display:flex;margin:0 auto;">${makeEmote('Hearts', '#f0ad4e', '1f60d')}${makeEmote('Wave', '#337ab7', '1f44b')}${makeEmote('Wacky', '#337ab7', '1f61c')}${makeEmote('Explohead', '#ae12c4', '1f61cd')}</div><div style="display:flex;margin:0 auto;">${makeEmote('Throwup', '#f0ad4e', 'throwup')}${makeEmote('TearsJoy', '#f0ad4e', 'tearsjoy')}${makeEmote('HotFace', '#f0ad4e', 'hotface')}${makeEmote('Nono', '#f0ad4e', 'nonu')}</div><div style="display:flex;margin:0 auto;">${makeEmote('AngryPumpkin', '#f0ad4e', 'angry_emote3')}${makeEmote('ScaredPumpkin', '#f0ad4e', 'scared_emote')}${makeEmote('YawnPumpkin', '#f0ad4e', 'yawn_emote')}</div><div style="display:flex;margin:0 auto;">${makeEmote('Explode', '#b3b3b3', '1f4a5')}</div>`);
                 $("#contextSubMenu").removeClass("compact");
                 _0x337253(_0x1f7dac);
                 break;
@@ -1893,7 +1889,7 @@ function _0x432cde() {
                 case "contextPickpocket":
                     if (0 == _0x19fdd4[_0x174ccf.id]) {
                         swal({
-                            title: "<img src='img/icons/pickpocket.png' width='80' height='80' style='border-radius:50%; display:block; margin:auto;'><br><span style='font-weight:bold; color:#f8b400;'>Pickpocketing Information</span>",
+                            title: "<img src='img/icons/pickpocket.png' width='80' height='80' style='border-radius:50%;display:block;margin:auto;'><br><span style='font-weight:bold;color:#f8b400;'>Pickpocketing Information</span>",
                             html: true,
                             text: "<div style='text-align:left;'>Pickpocketing is a shady skill that allows you to steal from other players to gain XP and various items, such as mass, coins, SP, and power-ups. Each action has a waiting time and a certain chance of success, which increases as you level up.<br><br><strong>XP Gained:</strong> Varies by action and success.<br><strong>Cooldown:</strong> Even the sneakiest thief needs a tea break. Waiting time between each action is 10 minutes for mass and a tad longer for shinier items.<br><strong>Success Rate:</strong> Starts at a humble 20% and increases up to 80% for levels above 80. Then you really are a shadow in the night. Protect yourself from pickpockets by leveling up, that decreases the opponents success rate of stealing from you.<br><br>As your thieving level increases, you unlock the ability to steal more valuable items and the chance of a successful steal improves, allowing you to master the art of pickpocketing. Wear the Face Mask wearable to higher your chance of success during stealing.</div>",
                             type: '',
@@ -2027,7 +2023,7 @@ function _0x2c01ea(_0x300339, _0x4b49b7, _0x45c652) {
             _0x752fc1.setAttribute("data-tooltip", "Group Chat: " + _0x300339 + " initiated by " + _0x45c652);
             _0x752fc1.innerHTML = "GroupChat: " + _0x4b49b7.length;
             (_0x300339 = document.createElement("span")).innerHTML = "&times;";
-            _0x300339.style.cssText = "position: absolute; color: red; font-size: 20px; margin-left: -4; top: -15px; cursor: pointer;";
+            _0x300339.style.cssText = "position: absolute;color: red;font-size: 20px;margin-left: -4;top: -15px;cursor: pointer;";
             _0x300339.onclick = function() {
                 var _0xd355d8 = {
                     title: "Are you sure?",
@@ -4116,6 +4112,18 @@ class Cell {
                             _0x2c5c7d || _0x222c9e
                         )
                     ) {
+                        gameCtx.save();
+                        gameCtx.arc(_0x1b2b2f, _0x52fc0c, this.strokeSize, 0, 2 * Math.PI, false);
+                        gameCtx.lineWidth = 0.01 * this.strokeSize;
+                        gameCtx.strokeStyle = 'red';
+                        gameCtx.moveTo(_0x1b2b2f, _0x52fc0c);
+                        let ox = this.hx - this.x;
+                        let oy = this.hy - this.y;
+                        const scale = this.strokeSize / Math.sqrt(ox * ox + oy * oy);
+                        gameCtx.lineTo(_0x1b2b2f + scale * ox, _0x52fc0c + scale * oy);
+                        gameCtx.stroke();
+                        gameCtx.restore();
+
                         if (this.textDrawn || _0x164fe5 == this) {
                             if (!_0x33867d) {
                                 gameCtx.save();
@@ -6332,16 +6340,16 @@ function wsOnMessage(_0x2ba470) {
             var _0x437b88 = pkt.getUint32();
             var _0x191e79 = pkt.getUint32();
             var _0x49adef = pkt.getUint32();
-            _0x3f104e = pkt.getUint8();
+            isGoldMember = 2 === pkt.getUint8();
             moderator_level = pkt.getUint8();
             $(".sora-points-inv").text(_0x191e79);
             if (0 < moderator_level) {
                 $("#contextModerate").show();
                 if (!$("#contextFBan").length) {
-                    $("#contextSpectate").after("<li id=\"contextFBan\" style=\"display:none\" class=\"contextmenu-item enabled\"><div class=\"context-icon\"></div><p>Fast Ban</p></li>");
-                    $("#cMapBorder").parent().after("<br><label><input id=\"cFastBan\" type=\"checkbox\" onchange=\"cFastBan();\"><span>Fast Ban</span></label>");
+                    $("#contextSpectate").after('<li id="contextFBan" style="display:none" class="contextmenu-item enabled"><div class="context-icon"></div><p>Fast Ban</p></li>');
+                    $("#cMapBorder").parent().after('<br><label><input id="cFastBan" type="checkbox" onchange="cFastBan();"><span>Fast Ban</span></label>');
                 }
-                $("#mod_commands").html("<table> <tbody class=\"commands-body\"> <tr class=\"commands-font\"> <td> <kbd>Contextmenu</kbd> </td> <td>Options for moderation</td> </tr> <tr class=\"commands-font\"> <td> <kbd>/warn username msg</kbd> </td> <td>Warns specific user with custom msg</td> </tr> <tr class=\"commands-font\"> <td> <kbd>/rmshout</kbd> </td> <td>Removes current shout msg immediately</td> </tr> <tr class=\"commands-font\"> <td> <kbd>/mute username</kbd> </td> <td></td> </tr> </tbody> </table>");
+                $("#mod_commands").html('<table><tbody class="commands-body"><tr class="commands-font"><td><kbd>Contextmenu</kbd></td><td>Options for moderation</td></tr><tr class="commands-font"><td><kbd>/warn username msg</kbd></td><td>Warns specific user with custom msg</td></tr><tr class="commands-font"><td><kbd>/rmshout</kbd></td><td>Removes current shout msg immediately</td></tr><tr class="commands-font"><td><kbd>/mute username</kbd></td><td></td></tr></tbody></table>');
             } else {
                 $("#contextModerate").hide();
             }
@@ -6359,7 +6367,7 @@ function wsOnMessage(_0x2ba470) {
             var _0x5e72c3 = pkt.getString();
             _0xea465f = _0x5e72c3;
             _0x11c620();
-            if (2 == _0x3f104e) {
+            if (isGoldMember) {
                 if (!$(".username").hasClass("goldBar")) {
                     $(".username").addClass("goldBar");
                     setTimeout(function() {
@@ -6371,31 +6379,31 @@ function wsOnMessage(_0x2ba470) {
                         }
                     }, 600);
                 }
-                $(".memberType").html("<p style=\"margin: 0 auto;text-align: center;color: #fffe12; text-shadow: 0px 0px 10px #c7920d; background: url(img/particles.gif);\">GOLD MEMBER</p>");
+                $(".memberType").html('<p style="margin:0 auto;text-align:center;color:#fffe12;text-shadow:0px 0px 10px #c7920d;background:url(img/particles.gif);">GOLD MEMBER</p>');
             } else {
                 $(".username").removeClass("goldBar");
-                $(".memberType").html("<p style=\"margin: 0 auto;text-align: center;color: white; text-shadow: 0px 0px 10px #2196F3;\">NO MONEY FOR SORA</p>");
+                $(".memberType").html('<p style="margin:0 auto;text-align:center;color:white;text-shadow: 0px 0px 10px #2196F3;">NO MONEY FOR SORA</p>');
             }
             $("#visibilityStatus").show();
             $("#cVisibilityStatus").prop("disabled", false);
             $("#cVisibilityStatus2").prop("disabled", false);
             setFriendlistOnline(_0x357e04, true);
-            $("#cGoldName").prop("disabled", 2 != _0x3f104e);
-            $("#cGoldName2").prop("disabled", 2 != _0x3f104e);
-            $("#cGoldCrownChat").prop("disabled", 2 != _0x3f104e);
-            $("#cGoldCrownChat2").prop("disabled", 2 != _0x3f104e);
-            $("#cRenderDistance").prop("disabled", 2 != _0x3f104e);
-            $("#cMinionSkinsStatus").prop("disabled", 2 != _0x3f104e);
-            $("#cVideoAds").prop("disabled", 2 != _0x3f104e);
-            $("cRenderDistance").prop("disabled", 2 != _0x3f104e);
-            if (2 == _0x3f104e) {
+            $("#cGoldName").prop("disabled", !isGoldMember);
+            $("#cGoldName2").prop("disabled", !isGoldMember);
+            $("#cGoldCrownChat").prop("disabled", !isGoldMember);
+            $("#cGoldCrownChat2").prop("disabled", !isGoldMember);
+            $("#cRenderDistance").prop("disabled", !isGoldMember);
+            $("#cMinionSkinsStatus").prop("disabled", !isGoldMember);
+            $("#cVideoAds").prop("disabled", !isGoldMember);
+            $("cRenderDistance").prop("disabled", !isGoldMember);
+            if (isGoldMember) {
                 setGoldNickname(gldNickEnabled);
                 setGoldCrownChat(gldCrownEnabled);
                 setRenderDistance(largeRenderDistance);
                 setMinionSkins(minionSkins);
                 setVideoAds(videoAdsEnabled);
             }
-            $("#roleSettings input[type=\"checkbox\"]").prop("disabled", true);
+            $('#roleSettings input[type="checkbox"]').prop("disabled", true);
             $("#roleSettings .role-setting").hide();
             if (0 < moderator_level || hasDRank || can_yt_icon || can_green_name || can_blue_name || can_orange_name || can_red_name || can_black_name || can_custom_color_name) {
                 $("#roleSettings").show();
@@ -6504,48 +6512,34 @@ function wsOnMessage(_0x2ba470) {
                 $("#megaphone_name").addClass("black");
             }
             $("#megaphone_text").text(_0x5e72c3);
-            switch (_0x184d89) {
-                case 1:
-                    $("#skinMegaWidget").css("background-color", "#25a599");
-                    break;
-                case 2:
-                    $("#skinMegaWidget").css("background-color", "#ff7043");
-                    break;
-                case 3:
-                    $("#skinMegaWidget").css("background-color", "#ab47bc");
-                    break;
-                case 4:
-                    $("#skinMegaWidget").css("background-color", "#ec407a");
-                    break;
-                case 5:
-                    $("#skinMegaWidget").css("background-color", "#8ac249");
-                    break;
-                case 6:
-                    $("#skinMegaWidget").css("background-color", "rgb(6, 187, 211)");
-                    break;
-                case 7:
-                    $("#skinMegaWidget").css("background-color", "rgb(239, 84, 85)");
-            }
+            $("#skinMegaWidget").css("background-color", [
+                "#25a599",
+                "#ff7043",
+                "#ab47bc",
+                "#ec407a",
+                "#8ac249",
+                "rgb(6, 187, 211)",
+                "rgb(239, 84, 85)",
+            ][_0x184d89 - 1]);
             if (0 != _0x3a4da8) {
                 if (4647 == _0x3a4da8) {
                     _0x3a4da8 = 13371337;
                 }
-                $("#skinMegaWidget").css("background-image", "url('skins/" + _0x3a4da8.toString() + "_lo.png?u=" + (_0x48a780[_0x3a4da8] || 0) + "')");
+                $("#skinMegaWidget").css("background-image", `url('skins/${_0x3a4da8}_lo.png?u=${_0x48a780[_0x3a4da8] || 0}')`);
             } else {
                 $("#skinMegaWidget").css("background-image", "none");
             }
-            for (_0x435e7a = 1; _0x435e7a <= 5; _0x435e7a++) {
-                if (_0x435e7a <= _0x486edc.length) {
-                    var _0x44a850 = _0x486edc[_0x435e7a - 1];
-                    var _0x3b16a0 = wearableClasses[_0x44a850.wearArea] || '';
-                    try {
-                        $("#wearMegaWidget" + _0x435e7a).css("background-image", "url('wearables/" + _0x44a850.wearId.toString() + "_lo.png?v=" + wearablesApiVersion + "')").removeClass("center top bottom left right max".replace(_0x3b16a0, '')).addClass(_0x3b16a0).show();
-                    } catch (_0x689691) {
-                        console.log("ERROR IN wear.wearId.toString()");
-                        console.log(_0x689691);
-                    }
+            for (let i = 1; i <= 5; i++) {
+                if (i <= _0x486edc.length) {
+                    const wearable = _0x486edc[i - 1];
+                    const area = wearableClasses[wearable.wearArea] || '';
+                    $("#wearMegaWidget" + i)
+                        .css("background-image", `url(wearables/${wearable.wearId}_lo.png?v=${wearablesApiVersion})`)
+                        .removeClass("center top bottom left right max".replace(area, ''))
+                        .addClass(area)
+                        .show();
                 } else {
-                    $("#wearMegaWidget" + _0x435e7a).css("background-image", "none").hide();
+                    $("#wearMegaWidget" + i).css("background-image", "none").hide();
                 }
             }
 
@@ -6579,9 +6573,9 @@ function wsOnMessage(_0x2ba470) {
             }
             if (0 < moderator_level || _0x6dd07a) {
                 if (0 < moderator_level) {
-                    $("#megaholder").append("<button style=\"position: absolute;top: 122px;left: -44px;color: black;\" onclick=\"rmShout();\">Rm1</button>");
+                    $("#megaholder").append('<button style="position:absolute;top:122px;left:-44px;color:black;" onclick="rmShout();">Rm1</button>');
                 }
-                $("#megaholder").append("<button style=\"position: absolute;top: 155px;left: -44px;color: black;\" onclick=\"rmShout(2);\">Rm2</button>");
+                $("#megaholder").append('<button style="position:absolute;top:155px;left:-44px;color:black;" onclick="rmShout(2);">Rm2</button>');
             }
             break;
         case 98:
@@ -6602,13 +6596,19 @@ function wsOnMessage(_0x2ba470) {
             if (8 & _0x3988b2 && 1 & (colorChatPickp = pkt.getUint8())) {
                 _0x238c81 = 2;
             }
-            if (_0x3884cc && (_0x24a818 = pkt.getUint32(), 128 & _0x3988b2 && (_0x2712a9 = md5(((4294967296 + (pkt.getUint32() ^ randomBytesB)) % 4294967296).toString(36))), !(2 & _0x3988b2))) {
-                var _0x3da123 = 256 & _0x1124f6 ? pkt.getUint8() : 1;
-                var _0x36786a = [];
-                for (var _0x1dc8b4 = 0; _0x1dc8b4 < _0x3da123; _0x1dc8b4++) {
-                    _0x36786a.push(((4294967296 + (pkt.getUint32() ^ randomBytesB)) % 4294967296).toString(36));
+            if (_0x3884cc) {
+                _0x24a818 = pkt.getUint32();
+                if (128 & _0x3988b2) {
+                    _0x2712a9 = md5(((4294967296 + (pkt.getUint32() ^ randomBytesB)) % 4294967296).toString(36));
                 }
-                _0x3b0d92 = md5(1 < _0x36786a.length ? JSON.stringify(_0x36786a) : _0x36786a[0]);
+                if (!(2 & _0x3988b2)) { // is online
+                    var _0x3da123 = 256 & _0x1124f6 ? pkt.getUint8() : 1;
+                    var _0x36786a = [];
+                    for (var i = 0; i < _0x3da123; i++) {
+                        _0x36786a.push(((4294967296 + (pkt.getUint32() ^ randomBytesB)) % 4294967296).toString(36));
+                    }
+                    _0x3b0d92 = md5(1 < _0x36786a.length ? JSON.stringify(_0x36786a) : _0x36786a[0]);
+                }
             }
             var [_0x2cc170] = pkt.getColorTags();
             var _0x4c6837 = pkt.getString();
@@ -7488,7 +7488,7 @@ function _0x2aa794() {
         })
     }, function(_0xe09ea3) {
         if (_0xcda4aa < _0x513e33) {
-            const _0xe8dc3 = "string" == typeof _0xe09ea3 && -1 !== _0xe09ea3.indexOf("id=\"skinsOwned\"");
+            const _0xe8dc3 = "string" == typeof _0xe09ea3 && -1 !== _0xe09ea3.indexOf('id="skinsOwned"');
             const _0x408464 = "string" == typeof _0xe09ea3 && -1 !== _0xe09ea3.indexOf("skin-tab-pager");
             if (!_0xe8dc3 || !_0x408464) {
                 console.warn("Skin endpoint response missing. Existing shop HTML.", {
@@ -7504,12 +7504,12 @@ function _0x2aa794() {
                 if (!localStorage.ytSkin) {
                     $("#skinUseBtn71").text("YouTube Subscribe").attr("onclick", "YouTubeSubSkin(71);");
                 }
-                for (var _0x43e1a0 = 0; _0x43e1a0 < youtubeChannels.length; _0x43e1a0++) {
-                    var _0x49df12 = youtubeChannels[_0x43e1a0];
-                    if (!localStorage["ytSkin" + _0x49df12.skinId]) {
-                        $("#skinUseBtn" + _0x49df12.skinId).text("YouTube Subscribe").attr("onclick", "YouTubeSubSkin(" + _0x49df12.skinId + ", '" + _0x49df12.id + "');");
+                for (let i = 0; i < youtubeChannels.length; i++) {
+                    const skin = youtubeChannels[i];
+                    if (!localStorage["ytSkin" + skin.skinId]) {
+                        $("#skinUseBtn" + skin.skinId).text("YouTube Subscribe").attr("onclick", "YouTubeSubSkin(" + skin.skinId + ", '" + skin.id + "');");
                     }
-                    $("#skinContainer" + _0x49df12.skinId).append("<a href=\"https://www.youtube.com/channel/" + _0x49df12.id + "\" target=\"_blank\" title=\"YouTuber Skin\"><div class=\"skin-tag skin-tag-yt\"></div>" + (_0x49df12.verified ? "<div title=\"Agma.io Content Creator\" class=\"skin-tag skin-tag-star\"></div>" : '') + "</a>");
+                    $("#skinContainer" + skin.skinId).append(`<a href="https://www.youtube.com/channel/${skin.id}" target="_blank" title="YouTuber Skin"><div class="skin-tag skin-tag-yt"></div>${skin.verified ? '<div title="Agma.io Content Creator" class="skin-tag skin-tag-star"></div>' : ''}</a>`);
                 }
                 _0xe09ea3 = $($("#menugold li.active a").attr("href"));
                 if (_0xe09ea3 && !_0xe09ea3.hasClass("in active")) {
@@ -7663,16 +7663,11 @@ function updatePlayerPreview() {
         if (i <= gameSettings.wearablesSelected.length) {
             const wearable = gameSettings.wearablesSelected[i - 1];
             const area = wearableClasses[wearable.wearArea] || '';
-            try {
-                $(".cell-example .wear-example-" + i)
-                    .css("background-image", `url('wearables/${wearable.wearId}_lo.png?v=${wearablesApiVersion}')`)
-                    .removeClass("center top bottom left right max".replace(area, ''))
-                    .addClass(area)
-                    .show();
-            } catch (error) {
-                console.log("ERROR IN wear.wearId.toString()");
-                console.log(error);
-            }
+            $(".cell-example .wear-example-" + i)
+                .css("background-image", `url(wearables/${wearable.wearId}_lo.png?v=${wearablesApiVersion})`)
+                .removeClass("center top bottom left right max".replace(area, ''))
+                .addClass(area)
+                .show();
         } else {
             $(".cell-example .wear-example-" + i).css("background-image", "none").hide();
         }
@@ -7905,15 +7900,20 @@ window.resetMasterTooltips = function(_0x4132db) {
             _0x358f02 += _0x55aa11[0].innerText + " ";
         }
         if (0 < (_0x55aa11 = $(this).find("img")).length) {
-            _0xad7dd8 = "<img src=\"" + _0x55aa11[0].src + "\" class=\"" + _0x55aa11.prop("class") + "\" style=\"width:30px\">";
+            _0xad7dd8 = `<img src="${_0x55aa11[0].src}" class="${_0x55aa11.prop("class")}" style="width:30px">`;
         }
         var _0x55aa11 = $(this).attr("title");
         $(this).data("tipText", _0x55aa11).removeAttr("title");
-        $("<p class=\"tooltip1\"></p>").text(_0x55aa11).prepend(_0xad7dd8 || _0x358f02 ? "<div class=\"tooltip1-header\">" + _0xad7dd8 + "  " + _0x358f02 + "</div>" : '').appendTo("body").fadeIn("slow").css({
-            top: _0x53477a.pageY + 10,
-            left: _0x53477a.pageX + 20,
-            maxWidth: Math.min(window.innerWidth - _0x53477a.pageX - 40, 300) + "px"
-        });
+        $('<p class="tooltip1"></p>')
+            .text(_0x55aa11)
+            .prepend(_0xad7dd8 || _0x358f02 ? '<div class="tooltip1-header">' + _0xad7dd8 + "  " + _0x358f02 + "</div>" : '')
+            .appendTo("body")
+            .fadeIn("slow")
+            .css({
+                top: _0x53477a.pageY + 10,
+                left: _0x53477a.pageX + 20,
+                maxWidth: Math.min(window.innerWidth - _0x53477a.pageX - 40, 300) + "px"
+            });
     }, function() {
         $(this).attr("title", $(this).data("tipText"));
         $(".tooltip1").remove();
@@ -8476,7 +8476,7 @@ function setBattleRoyaleInfos() {
                 _0x3ebced = true;
             } else if (customServerInfos.isGhosted) {
                 $("#brExtraImg").css("background-image", "url('img/game_ghost.png')");
-                $("#brExtraValue").html("Ghost time left    <span class=\"" + (customServerInfos.ghostedTimer <= 10 ? "red" : "orange") + "\">" + timeFormat(customServerInfos.ghostedTimer) + "</span>");
+                $("#brExtraValue").html('Ghost time left    <span class="' + (customServerInfos.ghostedTimer <= 10 ? "red" : "orange") + '">' + timeFormat(customServerInfos.ghostedTimer) + "</span>");
                 _0x3ebced = true;
             }
         }
@@ -8592,13 +8592,7 @@ function _0x4c5e78(_0x310df0, _0x11afca, _0x2ae329, _0x1c6466, _0x3d20ab, _0x45a
             _0x5ada9e = true;
             _0x38c054();
         }
-        if (1 == _0x1c6466) {
-            $("#challengeDifficulty").html("<img src=\"./img/cstar.png\">");
-        } else if (2 == _0x1c6466) {
-            $("#challengeDifficulty").html("<img src=\"./img/cstar.png\"><img src=\"./img/cstar.png\">");
-        } else if (3 == _0x1c6466) {
-            $("#challengeDifficulty").html("<img src=\"./img/cstar.png\"><img src=\"./img/cstar.png\"><img src=\"./img/cstar.png\">");
-        }
+        $("#challengeDifficulty").html('<img src="./img/cstar.png">'.repeat(_0x1c6466));
         $("#challengeDescription").html(_0x11afca);
         $("#challengeProgress").text(_0x3ad2de);
         $("#challengeGoal").text(_0x3d20ab);
@@ -8683,9 +8677,9 @@ function updatePartySlideBox() {
     let content = '';
     if (!isPartySlideBoxCollapsed) {
         if (0 < currentParty.length) {
-            content += _0x1ec523 ? "<p style=\"padding-bottom:9px;\">Party invitation:</p>" : "<p style=\"padding-bottom:9px;\">You are in a party:</p>";
+            content += _0x1ec523 ? '<p style="padding-bottom:9px;">Party invitation:</p>' : '<p style="padding-bottom:9px;">You are in a party:</p>';
         } else {
-            content += "<p style=\"margin-bottom:-4px;\">Party ended</p>";
+            content += '<p style="margin-bottom:-4px;">Party ended</p>';
             isPartyLeader = false;
         }
         for (let i = 0; i < maxShownPartyMembers; i++) {
@@ -9598,7 +9592,7 @@ function _0x161cd2() {
             sAPAni: allowPartyAnimations,
             sAuFdEn: autoFeedEnabled
         };
-        if (2 == _0x3f104e) {
+        if (isGoldMember) {
             _0x44a2c1.sLargeRenderDistance = largeRenderDistance;
             _0x44a2c1.sGldNickEnabled = gldNickEnabled;
             _0x44a2c1.sGldCrownEnabled = gldCrownEnabled;
@@ -9800,7 +9794,7 @@ window.setMegaphoneText = function() {
     if (-1 != badwords.indexOf(_0x5b7db2.replace(/ /g, '').toLowerCase())) {
         _0x5b7db2 = '';
     }
-    var _0x35d709 = can_black_name && blackNameEnabled ? 6 : can_custom_color_name && customColorNameEnabled ? custom_color_name : can_red_name && redNameEnabled ? 5 : can_orange_name && orangeNameEnabled ? 4 : can_blue_name && blueNameEnabled ? 3 : can_green_name && greenNameEnabled ? 2 : 2 == _0x3f104e && gldNickEnabled ? 1 : 0;
+    var _0x35d709 = can_black_name && blackNameEnabled ? 6 : can_custom_color_name && customColorNameEnabled ? custom_color_name : can_red_name && redNameEnabled ? 5 : can_orange_name && orangeNameEnabled ? 4 : can_blue_name && blueNameEnabled ? 3 : can_green_name && greenNameEnabled ? 2 : isGoldMember && gldNickEnabled ? 1 : 0;
     $("#megaphone_cell_name").text(_0x5b7db2).css("color", 1 < _0x35d709 ? nicknameColors[_0x35d709] : '').removeClass("gold black");
     if (1 == _0x35d709) {
         $("#megaphone_cell_name").addClass("gold");
@@ -9808,23 +9802,22 @@ window.setMegaphoneText = function() {
         $("#megaphone_cell_name").addClass("black");
     }
     if (gameSettings.skinId) {
-        $("#skinMegaDialog").css("background-image", "url('skins/" + gameSettings.skinId.toString() + "_lo.png?u=" + (_0x48a780[gameSettings.skinId] || 0) + "')");
+        $("#skinMegaDialog").css("background-image", `url('skins/${gameSettings.skinId}_lo.png?u=${_0x48a780[gameSettings.skinId] || 0}')`);
     } else {
         $("#skinMegaDialog").css("background-image", "none");
     }
     _0x4e199b();
-    for (var _0x1f2a13 = 1; _0x1f2a13 <= 5; _0x1f2a13++) {
-        if (_0x1f2a13 <= gameSettings.wearablesSelected.length) {
-            var _0x5908dd = gameSettings.wearablesSelected[_0x1f2a13 - 1];
-            var _0x57dd3b = wearableClasses[_0x5908dd.wearArea] || '';
-            try {
-                $("#wearMegaDialog" + _0x1f2a13).css("background-image", "url('wearables/" + _0x5908dd.wearId.toString() + "_lo.png?v=" + wearablesApiVersion + "')").removeClass("center top bottom left right max".replace(_0x57dd3b, '')).addClass(_0x57dd3b).show();
-            } catch (_0x1d7f79) {
-                console.log("ERROR IN wear.wearId.toString()");
-                console.log(_0x1d7f79);
-            }
+    for (let i = 1; i <= 5; i++) {
+        if (i <= gameSettings.wearablesSelected.length) {
+            const wearable = gameSettings.wearablesSelected[i - 1];
+            const area = wearableClasses[wearable.wearArea] || '';
+            $("#wearMegaDialog" + i)
+                .css("background-image", `url(wearables/${wearable.wearId}_lo.png?v=${wearablesApiVersion})`)
+                .removeClass("center top bottom left right max".replace(area, ''))
+                .addClass(area)
+                .show();
         } else {
-            $("#wearMegaDialog" + _0x1f2a13).css("background-image", "none").hide();
+            $("#wearMegaDialog" + i).css("background-image", "none").hide();
         }
     }
 };
@@ -9835,7 +9828,7 @@ window.purchaseMega = function(_0x20bb03, _0xb2e665) {
             _0x1e5419 = '';
         }
         var _0x5d2a03 = new PacketWriter(11 + 2 * _0x20bb03.length + 2 * _0x1e5419.length + 2 * gameSettings.wearablesSelected.length);
-        _0x5d2a03.setUint8(42).setUint8(_0xb2e665).setUint8(0).setString(_0x20bb03).setUint16(0).setString(_0x1e5419).setUint16(0).setUint8(can_black_name && blackNameEnabled ? 6 : can_custom_color_name && customColorNameEnabled ? custom_color_name : can_red_name && redNameEnabled ? 5 : can_orange_name && orangeNameEnabled ? 4 : can_blue_name && blueNameEnabled ? 3 : can_green_name && greenNameEnabled ? 2 : 2 == _0x3f104e && gldNickEnabled ? 1 : 0).setUint16(gameSettings.skinId).setUint8(gameSettings.wearablesSelected.length);
+        _0x5d2a03.setUint8(42).setUint8(_0xb2e665).setUint8(0).setString(_0x20bb03).setUint16(0).setString(_0x1e5419).setUint16(0).setUint8(can_black_name && blackNameEnabled ? 6 : can_custom_color_name && customColorNameEnabled ? custom_color_name : can_red_name && redNameEnabled ? 5 : can_orange_name && orangeNameEnabled ? 4 : can_blue_name && blueNameEnabled ? 3 : can_green_name && greenNameEnabled ? 2 : isGoldMember && gldNickEnabled ? 1 : 0).setUint16(gameSettings.skinId).setUint8(gameSettings.wearablesSelected.length);
         for (let i = 0; i < gameSettings.wearablesSelected.length; i++) {
             _0x5d2a03.setUint16(gameSettings.wearablesSelected[i].wearId);
         }
@@ -10053,7 +10046,7 @@ window.setGreenName = function(_0x5054e2) {
     }
     if (greenNameEnabled && canChangeSetting) {
         canChangeSetting = false;
-        if (2 == _0x3f104e) setSetting("cGoldName", false);
+        if (isGoldMember) setSetting("cGoldName", false);
         if (can_blue_name) setSetting("cBlueName", false);
         if (can_orange_name) setSetting("cOrangeName", false);
         if (can_red_name) setSetting("cRedName", false);
@@ -10071,7 +10064,7 @@ window.setBlueName = function(_0x3e8618) {
     }
     if (blueNameEnabled && canChangeSetting) {
         canChangeSetting = false;
-        if (2 == _0x3f104e) setSetting("cGoldName", false);
+        if (isGoldMember) setSetting("cGoldName", false);
         if (can_green_name) setSetting("cGreenName", false);
         if (can_orange_name) setSetting("cOrangeName", false);
         if (can_red_name) setSetting("cRedName", false);
@@ -10089,7 +10082,7 @@ window.setOrangeName = function(_0x4a3695) {
     }
     if (orangeNameEnabled && canChangeSetting) {
         canChangeSetting = false;
-        if (2 == _0x3f104e) setSetting("cGoldName", false);
+        if (isGoldMember) setSetting("cGoldName", false);
         if (can_green_name) setSetting("cGreenName", false);
         if (can_blue_name) setSetting("cBlueName", false);
         if (can_red_name) setSetting("cRedName", false);
@@ -10107,7 +10100,7 @@ window.setRedName = function(_0x488cf0) {
     }
     if (redNameEnabled && canChangeSetting) {
         canChangeSetting = false;
-        if (2 == _0x3f104e) setSetting("cGoldName", false);
+        if (isGoldMember) setSetting("cGoldName", false);
         if (can_green_name) setSetting("cGreenName", false);
         if (can_blue_name) setSetting("cBlueName", false);
         if (can_orange_name) setSetting("cOrangeName", false);
@@ -10125,7 +10118,7 @@ window.setBlackName = function(_0x23a5b3) {
     }
     if (blackNameEnabled && canChangeSetting) {
         canChangeSetting = false;
-        if (2 == _0x3f104e) setSetting("cGoldName", false);
+        if (isGoldMember) setSetting("cGoldName", false);
         if (can_green_name) setSetting("cGreenName", false);
         if (can_blue_name) setSetting("cBlueName", false);
         if (can_orange_name) setSetting("cOrangeName", false);
@@ -10143,7 +10136,7 @@ window.setCustomColorName = function(_0x31b40d) {
     }
     if (customColorNameEnabled && canChangeSetting) {
         canChangeSetting = false;
-        if (2 == _0x3f104e) setSetting("cGoldName", false);
+        if (isGoldMember) setSetting("cGoldName", false);
         if (can_green_name) setSetting("cGreenName", false);
         if (can_blue_name) setSetting("cBlueName", false);
         if (can_orange_name) setSetting("cOrangeName", false);
@@ -10169,7 +10162,10 @@ function autoLogin(_0x3bd3de, _0x5ccbf5) {
 
 function _0x522c0e() {
     _0xea465f = '';
-    hasDRank = !(_0x357e04 = !(moderator_level = _0x6dd07a = _0x3f104e = _0x107e7f = 0));
+    moderator_level = _0x6dd07a = _0x107e7f = 0;
+    _0x357e04 = true;
+    isGoldMember = false;
+    hasDRank = false;
     can_yt_icon = isLoggedIn = false;
     can_green_name = false;
     can_blue_name = false;
@@ -10205,7 +10201,7 @@ function _0x315275(_0x3fff92) {
     $(".challenges-hard").text(0);
     $(".sora-points-inv").text(0);
     _0x38925c = Math.min(Math.round(0 / _0x352c3f * 100), 100);
-    $(".progress-bar-challenge").css("width", _0x38925c.toString() + "%");
+    $(".progress-bar-challenge").css("width", _0x38925c + "%");
     $(".challenge-bar").text(~~_0x38925c + "%");
     _0x5df715(0);
     _0x5b3bf2();
@@ -10242,7 +10238,7 @@ function _0x315275(_0x3fff92) {
     $("#cMinionSkinsStatus").prop("disabled", true);
     $("#cVideoAds").prop("disabled", true);
     $("#roleSettings").hide();
-    $("#roleSettings input[type=\"checkbox\"]").prop("disabled", true);
+    $('#roleSettings input[type="checkbox"]').prop("disabled", true);
     $("#roleSettings .role-setting").hide();
     $("#abilityFreeze").removeClass("has-ability");
     $("#abilityCloak").removeClass("has-ability");
@@ -10397,7 +10393,7 @@ window.YouTubeSubSkin = function(_0x33913c, _0x5bd538) {
     $("#skinUseBtn" + _0x33913c).text("Click Subscribe!");
     setTimeout(function() {
         $("#skinUseBtn" + _0x33913c).attr("onclick", "toggleSkin(" + _0x33913c + ");").text("Use");
-        localStorage.setItem("ytSkin" + (71 != _0x33913c ? _0x33913c.toString() : ''), 1);
+        localStorage.setItem("ytSkin" + (71 != _0x33913c ? _0x33913c : ''), 1);
     }, 18000);
 };
 window.shuffleGameTips = function() {
@@ -10409,19 +10405,17 @@ window.shuffleGameTips = function() {
 window.shuffleGameAds = function() {
     var _0x4b8269 = Math.floor(4 * Math.random()) + 1;
     if (1 == _0x4b8269) {
-        if (_0x3f104e < 2) {
+        if (isGoldMember) {
+            shuffleGameAds();
+        } else {
             const _0x8fc911 = Math.floor(11 * Math.random()) + 1;
             $("#agmaAdHref").attr("href", "member.php?c=" + _0x8fc911);
             $("#zoomItem").attr("src", "img/agmaAd/gold/" + _0x8fc911 + ".png?v=1");
-        } else {
-            shuffleGameAds();
         }
     } else if (2 == _0x4b8269) {
         const _0x51a8ba = Math.floor(15 * Math.random()) + 1;
-        const _0x22954e = Math.floor(15 * Math.random()) + 1;
         $("#agmaAdHref").attr("href", "coins.php?c=" + _0x51a8ba);
         $("#zoomItem").attr("src", "img/agmaAd/coins/" + _0x51a8ba + ".png?v=1");
-        $("#AGM_agma-io_300x250").html("<a href=\"coins.php?d=" + _0x22954e + "\" target=\"_blank\"><img style=\"" + "margin: 0 auto;margin-top: 15px;border: 2px solid #002c40;min-width: 150px;max-width: 85%;height: 100%;max-height: 200px;transition: all .5s ease 0s;" + "\" src=\"img/agmaAd/coins/" + _0x22954e + ".png\"></a>");
     } else if (3 == _0x4b8269) {
         const _0x30f458 = Math.floor(11 * Math.random()) + 1;
         $("#agmaAdHref").attr("href", "bots.php?clickId=" + _0x30f458);
@@ -10633,7 +10627,7 @@ function reloadBackground(_0x16b03a) {
     }
     _0x1ff456.css({
         opacity: (_0x1cf392 ? Math.max(gameSettings.sCustomBackOpacity, 0.1) : gameSettings.sCustomBackOpacity).toString(),
-        "background-size": 2 == gameSettings.sCustomBackType ? (_0x8862f2 ? Math.clamp(~~(50 * _0x5a7db6.width / 1024 + 0.5), 2, 50) : 50).toString() + "%" : 1 == gameSettings.sCustomBackType ? "cover" : "100% 100%",
+        "background-size": 2 == gameSettings.sCustomBackType ? (_0x8862f2 ? Math.clamp(~~(50 * _0x5a7db6.width / 1024 + 0.5), 2, 50) : 50) + "%" : 1 == gameSettings.sCustomBackType ? "cover" : "100% 100%",
         "background-repeat": 2 == gameSettings.sCustomBackType ? "repeat" : "no-repeat"
     });
 }
@@ -10694,8 +10688,8 @@ function _0x4c0e03() {
                 _0xc96bba *= _0x4e1f35;
                 _0x4a2633 *= _0x29b87d;
                 _0x16a988.complete = true;
-                _0x46d4aa[_0x5c9ea3 + _0xcbd6dc.toString()] = _0x4449a4 = _0x16a988;
-                for (var _0x5a1e6c = 0; _0x5a1e6c < 4; _0x5a1e6c++) {
+                _0x46d4aa[_0x5c9ea3 + _0xcbd6dc] = _0x4449a4 = _0x16a988;
+                for (var i = 0; i < 4; i++) {
                     _0xcbd6dc *= 2;
                     _0x103d00.width = 2 * _0xc96bba;
                     _0x103d00.height = 2 * _0x4a2633;
@@ -10713,7 +10707,7 @@ function _0x4c0e03() {
                     _0x1cc51d.drawImage(_0x4449a4, 0, 0);
                     _0x1cc51d.restore();
                     _0x16a988.complete = true;
-                    _0x46d4aa[_0x5c9ea3 + _0xcbd6dc.toString()] = _0x4449a4 = _0x16a988;
+                    _0x46d4aa[_0x5c9ea3 + _0xcbd6dc] = _0x4449a4 = _0x16a988;
                 }
             }
         } else {
@@ -10730,7 +10724,7 @@ function _0x4c0e03() {
                 var _0x1597ee = Math.max(_0xc96bba, _0x4a2633);
                 var _0xabc85a = 4096;
                 var _0xcbd6dc = 1;
-                for (var _0x5a1e6c = 0; _0x5a1e6c < 4; _0x5a1e6c++) {
+                for (var i = 0; i < 4; i++) {
                     if (_0xabc85a < _0x1597ee) {
                         _0xaf4812 = _0xabc85a / _0x1597ee;
                         _0x4034c3 = (_0x42313b = Math.max(~~(_0xc96bba * _0xaf4812 + 0.5), 1)) / _0xc96bba;
@@ -10738,7 +10732,7 @@ function _0x4c0e03() {
                         _0xc96bba = _0x42313b;
                         _0x4a2633 = _0x260157;
                     }
-                    if (_0xabc85a < _0x1597ee || 0 == _0x5a1e6c) {
+                    if (_0xabc85a < _0x1597ee || 0 == i) {
                         _0x1cc51d = (_0x16a988 = document.createElement("canvas")).getContext("2d");
                         _0x16a988.width = _0xc96bba;
                         _0x16a988.height = _0x4a2633;
@@ -10749,7 +10743,7 @@ function _0x4c0e03() {
                         _0x16a988.complete = true;
                         _0x4449a4 = _0x16a988;
                     }
-                    _0x46d4aa[_0x5c9ea3 + _0xcbd6dc.toString()] = _0x4449a4;
+                    _0x46d4aa[_0x5c9ea3 + _0xcbd6dc] = _0x4449a4;
                     _0x1597ee = Math.max(_0xc96bba, _0x4a2633);
                     _0xabc85a = ~~(0.5 * _0xabc85a + 0.5);
                     _0xcbd6dc *= 2;
@@ -10904,7 +10898,7 @@ window.purchaseSkin = function(_0x1e4706, _0x24b987) {
     if (isReady()) {
         swal({
             title: "Confirm",
-            text: "If you click \"Buy\", you will purchase this skin. It costs " + _0x1e4706,
+            text: 'If you click "Buy", you will purchase this skin. It costs ' + _0x1e4706,
             type: "warning",
             showCancelButton: true,
             confirmButtonColor: "#4CAF50",
@@ -10921,7 +10915,7 @@ window.purchaseCustomSkin = function(_0x50e431) {
     if (isReady()) {
         swal({
             title: "Confirm",
-            text: "If you click \"Yes\", you will purchase a new custom skin slot. It costs " + _0x50e431 + "<br><span style=\"font-size:13px;\"><br>(click here for <a href=\"#customSkinInstructions\" onclick=\"swal.close();\">instructions</a>)</span><br><br>",
+            text: 'If you click "Yes", you will purchase a new custom skin slot. It costs ' + _0x50e431 + '<br><span style="font-size:13px;"><br>(click here for <a href="#customSkinInstructions" onclick="swal.close();">instructions</a>)</span><br><br>',
             type: "warning",
             html: true,
             showCancelButton: true,
@@ -11113,7 +11107,7 @@ window.purchaseWearable = function(price, wearId) {
     if (isReady()) {
         swal({
             title: "Confirm",
-            text: "If you click \"Buy\", you will purchase this wearable. It costs " + price,
+            text: 'If you click "Buy", you will purchase this wearable. It costs ' + price,
             type: "warning",
             showCancelButton: true,
             confirmButtonColor: "#4CAF50",
@@ -11975,20 +11969,20 @@ function newCanvasImage(_0x3ce60c) {
     return _0x520ec4;
 }
 
-function _0x58d0e1(_0x3ecf57) {
-    var _0x334a34 = (_0x48a780[_0x3ecf57] || 0).toString();
-    skinImagesHigh[_0x3ecf57 + "_lo"] = newImage("skins/" + _0x3ecf57.toString() + "_lo.png?u=" + _0x334a34);
-    skinImagesHigh[_0x3ecf57] = newImage("skins/" + _0x3ecf57.toString() + ".png?u=" + _0x334a34);
+function _0x58d0e1(id) {
+    const unix = _0x48a780[id] || 0;
+    skinImagesHigh[id + "_lo"] = newImage(`skins/${id}_lo.png?u=${unix}`);
+    skinImagesHigh[id] = newImage(`skins/${id}.png?u=${unix}`);
 }
 
-function _0x1cb610(_0x3d1bc7) {
-    wearablesAndObjectsImages[_0x3d1bc7 + "_lo"] = newImage("skins/objects/" + _0x3d1bc7.toString() + "_lo.png?v=" + objectsApiVersion);
-    wearablesAndObjectsImages[_0x3d1bc7] = newImage("skins/objects/" + _0x3d1bc7.toString() + ".png?v=" + objectsApiVersion);
+function _0x1cb610(id) {
+    wearablesAndObjectsImages[id + "_lo"] = newImage(`skins/objects/${id}_lo.png?v=${objectsApiVersion}`);
+    wearablesAndObjectsImages[id] = newImage(`skins/objects/${id}.png?v=${objectsApiVersion}`);
 }
 
-function _0x22f945(_0x357425) {
-    wearablesAndObjectsImages["W" + _0x357425 + "_lo"] = newImage("wearables/" + _0x357425.toString() + "_lo.png?v=" + wearablesApiVersion);
-    wearablesAndObjectsImages["W" + _0x357425] = newImage("wearables/" + _0x357425.toString() + ".png?v=" + wearablesApiVersion);
+function _0x22f945(id) {
+    wearablesAndObjectsImages["W" + id + "_lo"] = newImage(`wearables/${id}_lo.png?v=${wearablesApiVersion}`);
+    wearablesAndObjectsImages["W" + id] = newImage(`wearables/${id}.png?v=${wearablesApiVersion}`);
 }
 window.openSettingPage = function(_0x21487b) {
     $(".setting-tablink").removeClass("active");
@@ -12153,7 +12147,7 @@ $(function() {
                     return swal("Sorry", "Too many attempts. Please try again later.", "error");
                 }
                 var _0xd49b2e = isLoggedIn && _0xea465f.trim().toLowerCase() == _0x2aaecd.trim().toLowerCase() ? _0x170269 : '';
-                $("#resetPw").prop("disabled", true).html("Send Reset Email<i class=\"fa fa-spin\" style=\"animation-duration:1s; position:absolute; margin:3px 20px -3px; float:right; opacity:0.7;\"><img src=\"img/loading3.png\" style=\"width:20px;\"></i>").css("opacity", "0.7");
+                $("#resetPw").prop("disabled", true).html('Send Reset Email<i class="fa fa-spin" style="animation-duration:1s; position:absolute; margin:3px 20px -3px; float:right; opacity:0.7;"><img src="img/loading3.png" style="width:20px;"></i>').css("opacity", "0.7");
                 $.ajax({
                     type: "GET",
                     url: "../pass-reset/request_pass_reset.php",
@@ -12245,30 +12239,30 @@ $(function() {
     _0x5e49f7 = _0x321590.getContext("2d");
     _0x11f3e0 = document.getElementById("chtScrollbar");
     _0x243c1f = document.getElementById("chtScrollbarThumb");
-    var _0x394ee1;
-    var _0x5e2db3 = "<div style=\" background: rgba(68,68,68,.5); border-radius: 1px; \"><button style=\" display: inline-block; background-color: #2e3138ad; border: 0.5px solid #222328; border-radius: 2px; box-shadow: inset 0 1px 1px rgb(0 0 0 / 8%); transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s;\" onclick=\"toggleEmojis(0)\" \">Chat</button><button style=\" display: inline-block; background-color: #2e3138ad; border: 0.5px solid #222328; border-radius: 2px; box-shadow: inset 0 1px 1px rgb(0 0 0 / 8%); transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s; margin-left: 5px; \" onclick=\"toggleEmojis(1)\" \">Cell</button><button style=\" display: inline-block; background-color: #2e3138ad; border: 0.5px solid #222328; border-radius: 2px; box-shadow: inset 0 1px 1px rgb(0 0 0 / 8%); transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s; margin-left: 5px; \" onclick=\"toggleEmojis(2)\" \">Dance</button> </div><div style='overflow-y:scroll;height:165px;'><table><tbody id='emojisBox'>";
-    var _0x3ecf43 = 0;
-    for (var _0x8f1d4f = 0; _0x8f1d4f < emoList.length; _0x8f1d4f++) {
-        _0x394ee1 = emoList[_0x8f1d4f];
-        if (0 == _0x3ecf43) {
-            _0x5e2db3 += "<tr>";
+    let _0x394ee1;
+    const tabButton = '<button style="display:inline-block;background-color:#2e3138ad;border:0.5px solid #222328;border-radius:2px;box-shadow:inset 0 1px 1px rgb(0 0 0 / 8%);transition:border-color ease-in-out .15s,box-shadow ease-in-out .15s;';
+    let content = `<div style="background:rgba(68,68,68,.5);border-radius:1px;">${tabButton}" onclick="toggleEmojis(0)">Chat</button>${tabButton}margin-left:5px;" onclick="toggleEmojis(1)">Cell</button>${tabButton}margin-left:5px;" onclick="toggleEmojis(2)">Dance</button></div><div style="overflow-y:scroll;height:165px;"><table><tbody id="emojisBox">`;
+    let rows = 0;
+    for (let i = 0; i < emoList.length; i++) {
+        _0x394ee1 = emoList[i];
+        if (0 == rows) {
+            content += "<tr>";
         }
-        _0x5e2db3 += _0x4df5e1 ? "<td title='" + _0x394ee1 + "'><div class='emo-img' style='background-position:" + (-20 * _0x3ecf43).toString() + "px " + (-20 * ~~(_0x8f1d4f / 8)).toString() + "px;'></div></td>" : "<td title='" + _0x394ee1 + "'><svg width='20' height='20' class='emo-svg'><use xlink:href='emotes/svg/emosprites.svg#emo-svg-" + ("0000" + _0x8f1d4f.toString()).substr(-4) + "' /></svg></td>";
-        if (8 <= ++_0x3ecf43) {
-            _0x3ecf43 = 0;
-            _0x5e2db3 += "</tr>";
+        content += _0x4df5e1 ? `<td title="${_0x394ee1}"><div class="emo-img" style="background-position:${-20 * rows}px ${-20 * ~~(i / 8)}px;"></div></td>` : `<td title="${_0x394ee1}"><svg width="20" height="20" class="emo-svg"><use xlink:href="emotes/svg/emosprites.svg#emo-svg-${("0000" + i.toString()).substr(-4)}" /></svg></td>`;
+        if (8 <= ++rows) {
+            rows = 0;
+            content += "</tr>";
         }
     }
-    if (0 != _0x3ecf43) {
-        _0x5e2db3 += "</tr>";
-    }
+    if (0 != rows)
+        content += "</tr>";
     const _0x9a0ff1 = [
         [{ c: "spin", l: "Spin" }, { c: "jump", l: "Jump" }, { c: "flip", l: "Flip" }, { c: "shake", l: "Shake" }, { c: "quake", l: "Quake" }],
         [{ c: "orbit", l: "Orbit" }, { c: "drift", l: "Drift" }, { c: "sway", l: "Sway" }, { c: "vortex", l: "Vortex" }, { c: "glitch", l: "Glitch" }],
         [{ c: "moonwalk", l: "Moonwalk" }, { c: "jelly", l: "Jelly" }, { c: "slinky", l: "Slinky" }, { c: "helix", l: "Helix" }, { c: "hiccup", l: "Hiccup" }],
         [{ c: "boogie", l: "Boogie" }, { c: "crazy", l: "Crazy" }, { c: "funny", l: "Funny" }, { c: "zigzag", l: "Zigzag" }, { c: "pulse", l: "Pulse" }]
     ];
-    var _0x2a3d82 = "<tbody id=\"danceEmojisBox\" style=\"display:none\">";
+    var _0x2a3d82 = '<tbody id="danceEmojisBox" style="display:none">';
     for (const row of _0x9a0ff1) {
         _0x2a3d82 += "<tr>";
         for (const { c: _0x2b919c, l: _0xef3925 } of row) {
@@ -12277,8 +12271,8 @@ $(function() {
         }
         _0x2a3d82 += "</tr>";
     }
-    _0x5e2db3 += "</tbody> <tbody id=\"animatedEmojisBox\"><tr><td onclick=\"plEA(32);\"> <img width=\"28\" src=\"./emotes/anim/icon_hearts.png\"></img></td><td onclick=\"plEA(30);\"> <img width=\"28\" src=\"./emotes/anim/icon_wave.png\"></img></td><td onclick=\"plEA(12);\"> <img width=\"28\" src=\"./emotes/anim/icon_wacky.png\"></img></td><td onclick=\"plEA(31);\"> <img width=\"28\" src=\"./emotes/anim/icon_explo_head.png\"></img></td><td onclick=\"plEA(44);\"> <img width=\"28\" src=\"./emotes/anim/icon_threm.png\"></img></td><td onclick=\"plEA(45);\"> <img width=\"28\" src=\"./emotes/anim/icon_sweatface.png\"></img></td><td onclick=\"plEA(46);\"> <img width=\"28\" src=\"./emotes/anim/icon_tearsjoy.png\"></img></td></tr> <tr><td onclick=\"plEA(47);\"> <img width=\"28\" src=\"./emotes/anim/icon_nono.png\"></img></td><td onclick=\"plEA(48);\"> <img width=\"28\" src=\"./emotes/anim/icon_clap.png\"></img></td><td onclick=\"plEA(49);\"><img width=\"28\" src=\"./emotes/anim/icon_crying.png\"></img></td><td onclick=\"plEA(50);\"><img width=\"28\" src=\"./emotes/anim/icon_devsmile.png\"></img></td><td onclick=\"plEA(0);\"><img width=\"28\" src=\"./emotes/anim/icon_eatman.png\"></img></td><td onclick=\"plEA(52);\"><img width=\"28\" src=\"./emotes/anim/icon_trophy.png\"></img></td><td onclick=\"plEA(53);\"><img width=\"28\" src=\"./emotes/anim/icon_heartsv.png\"></img></td></tr></tbody>" + _0x2a3d82 + "</tbody></table></div><p style='padding:10px 5px 0px;color:#444444;font-size:9px;font-weight:bold;'></p>";
-    document.getElementById("emojiDropdown").innerHTML = _0x5e2db3;
+    content += '</tbody><tbody id="animatedEmojisBox"><tr><td onclick="plEA(32);"><img width="28" src="./emotes/anim/icon_hearts.png"></img></td><td onclick="plEA(30);"><img width="28" src="./emotes/anim/icon_wave.png"></img></td><td onclick="plEA(12);"><img width="28" src="./emotes/anim/icon_wacky.png"></img></td><td onclick="plEA(31);"><img width="28" src="./emotes/anim/icon_explo_head.png"></img></td><td onclick="plEA(44);"><img width="28" src="./emotes/anim/icon_threm.png"></img></td><td onclick="plEA(45);"><img width="28" src="./emotes/anim/icon_sweatface.png"></img></td><td onclick="plEA(46);"><img width="28" src="./emotes/anim/icon_tearsjoy.png"></img></td></tr><tr><td onclick="plEA(47);"><img width="28" src="./emotes/anim/icon_nono.png"></img></td><td onclick="plEA(48);"><img width="28" src="./emotes/anim/icon_clap.png"></img></td><td onclick="plEA(49);"><img width="28" src="./emotes/anim/icon_crying.png"></img></td><td onclick="plEA(50);"><img width="28" src="./emotes/anim/icon_devsmile.png"></img></td><td onclick="plEA(0);"><img width="28" src="./emotes/anim/icon_eatman.png"></img></td><td onclick="plEA(52);"><img width="28" src="./emotes/anim/icon_trophy.png"></img></td><td onclick="plEA(53);"><img width="28" src="./emotes/anim/icon_heartsv.png"></img></td></tr></tbody>' + _0x2a3d82 + '</tbody></table></div><p style="padding:10px 5px 0px;color:#444444;font-size:9px;font-weight:bold;"></p>';
+    document.getElementById("emojiDropdown").innerHTML = content;
     _0x4b57bd(undefined !== window.localStorage && parseInt(window.localStorage.gmbCollapsed) || 0);
     _0x5ccb42(undefined !== window.localStorage && parseInt(window.localStorage.chatDimmed) || 0);
     _0x51c554();
