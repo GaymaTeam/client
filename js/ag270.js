@@ -4742,70 +4742,67 @@ class Cell {
             }
         }
     }
-    drawText(_0x2d721a, _0x4631dd, _0x3ddd98, _0x265307, _0x5b915d) {
-        var _0x5cbb4d;
-        var _0xe4a380;
-        var _0x29e8fb;
-        var _0x1be03d;
-        var _0x1eaef0 = gameSettings.sLargeNames ? 50 + ~~(0.3 * this.size) : Math.max(~~(0.3 * this.size), 24);
-        var _0x6261ce = 1;
-        _0x2d721a.globalAlpha = this.ga * (this.isCloaked ? 0.01 : 1);
+    drawText(ctx, x, y, _0x265307, _0x5b915d) {
+        var realSize;
+        var currentScale;
+        var canvas;
+        var cache;
+        var globalSize = gameSettings.sLargeNames ? 50 + ~~(0.3 * this.size) : Math.max(~~(0.3 * this.size), 24);
+        var previousScale = 1;
+        ctx.globalAlpha = this.ga * (this.isCloaked ? 0.01 : 1);
 
         let _0x2be382, _0x4121a4;
         if (currentParty.length && this.sameParty && !this.ownCell && !this.destroyed) {
             _0x4121a4 = Math.max(44, Math.min(180, 1.35 * this.size));
-            _0x2be382 = _0x3ddd98 - this.size - _0x4121a4 - 10;
-            _0x2d721a.save();
-            _0x2d721a.globalAlpha = Math.min(1, this.ga * (this.isCloaked ? 0.2 : 0.98));
-            _0x2d721a.beginPath();
-            _0x2d721a.moveTo(_0x4631dd - 0.92 * _0x4121a4, _0x2be382 - 0.24 * _0x4121a4);
-            _0x2d721a.lineTo(_0x4631dd, _0x2be382 + 0.82 * _0x4121a4);
-            _0x2d721a.lineTo(_0x4631dd + 0.92 * _0x4121a4, _0x2be382 - 0.24 * _0x4121a4);
-            _0x2d721a.closePath();
-            _0x2d721a.fillStyle = "rgba(255, 230, 60, 0.98)";
-            _0x2d721a.fill();
-            _0x2d721a.lineWidth = Math.max(4, 0.09 * _0x4121a4);
-            _0x2d721a.strokeStyle = "rgba(120, 90, 0, 0.92)";
-            _0x2d721a.stroke();
-            _0x2d721a.restore();
+            _0x2be382 = y - this.size - _0x4121a4 - 10;
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, this.ga * (this.isCloaked ? 0.2 : 0.98));
+            ctx.beginPath();
+            ctx.moveTo(x - 0.92 * _0x4121a4, _0x2be382 - 0.24 * _0x4121a4);
+            ctx.lineTo(x, _0x2be382 + 0.82 * _0x4121a4);
+            ctx.lineTo(x + 0.92 * _0x4121a4, _0x2be382 - 0.24 * _0x4121a4);
+            ctx.closePath();
+            ctx.fillStyle = "rgba(255, 230, 60, 0.98)";
+            ctx.fill();
+            ctx.lineWidth = Math.max(4, 0.09 * _0x4121a4);
+            ctx.strokeStyle = "rgba(120, 90, 0, 0.92)";
+            ctx.stroke();
+            ctx.restore();
         }
         if (this.touchUser && (_0x2be382 = wearablesAndObjectsImages.mobileIcon) && _0x2be382.complete) {
-            _0x2d721a.drawImage(_0x2be382, _0x4631dd - (_0x4121a4 = 1.4 * ~~(_0x1eaef0 / 2 + 0.5)) / 2, _0x3ddd98 - 2.6 * _0x4121a4 - 6, _0x4121a4, _0x4121a4);
+            ctx.drawImage(_0x2be382, x - (_0x4121a4 = 1.4 * ~~(globalSize / 2 + 0.5)) / 2, y - 2.6 * _0x4121a4 - 6, _0x4121a4, _0x4121a4);
         }
 
         if (_0x265307) {
             _0x265307 = 0 < this.stars;
             if (_0x265307 || this.clanPart) {
                 if (_0x265307) {
-                    var _0x450489 = " ";
-                    for (var _0x55bb65 = 0; _0x55bb65 < this.stars; _0x55bb65++) {
-                        _0x450489 += "★ ";
-                    }
-                    _0x5cbb4d = ~~(_0x1eaef0 / 1.5 + 0.5);
-                    _0x1be03d = 6 < this.stars ? this.clanCache = cacheText(this.clanCache, _0x450489, "#5cff00", "#000000", _0x5cbb4d) : this.clanCache = cacheText(this.clanCache, _0x450489, "#FFD700", "#AA6C39", _0x5cbb4d);
+                    realSize = ~~(globalSize / 1.5 + 0.5);
+                    cache = this.clanCache = cacheText(this.clanCache, ' ' + '★ '.repeat(this.stars), 6 < this.stars ? "#5cff00" : "#FFD700", 6 < this.stars ? "#000000" : "#AA6C39", realSize);
                 } else {
-                    _0x1be03d = this.clanCache = cacheText(this.clanCache, this.clanPart, "#FFFFFF", "#000000", _0x5cbb4d = ~~(_0x1eaef0 / 2 + 0.5));
+                    realSize = ~~(globalSize / 2 + 0.5);
+                    cache = this.clanCache = cacheText(this.clanCache, this.clanPart, "#FFFFFF", "#000000", realSize);
                 }
-                _0x29e8fb = _0x1be03d.canvas;
-                if ((_0xe4a380 = _0x5cbb4d / (_0x1be03d.size * _0x1be03d.appliedScale)) != _0x6261ce) {
-                    _0x2d721a.scale(_0xe4a380 / _0x6261ce, _0xe4a380 / _0x6261ce);
+                canvas = cache.canvas;
+                if ((currentScale = realSize / (cache.size * cache.appliedScale)) != previousScale) {
+                    ctx.scale(currentScale / previousScale, currentScale / previousScale);
                 }
-                _0x2d721a.drawImage(_0x29e8fb, _0x4631dd / _0xe4a380 - _0x29e8fb.width / 2, _0x3ddd98 / _0xe4a380 - _0x29e8fb.height / 2 - (_0x29e8fb.height / 0.75 + 2 / _0xe4a380));
-                _0x6261ce = _0xe4a380;
+                ctx.drawImage(canvas, x / currentScale - canvas.width / 2, y / currentScale - canvas.height / 2 - (canvas.height / 0.75 + 2 / currentScale));
+                previousScale = currentScale;
             }
             if (this.namePart) {
-                _0x29e8fb = (_0x1be03d = this.nameCache = cacheText(this.nameCache, this.namePart, nicknameColors[this.colorIndexName], nicknameStrokeColors[this.colorIndexName], _0x5cbb4d = _0x1eaef0)).canvas;
-                if ((_0xe4a380 = _0x5cbb4d / (_0x1be03d.size * _0x1be03d.appliedScale)) != _0x6261ce) {
-                    _0x2d721a.scale(_0xe4a380 / _0x6261ce, _0xe4a380 / _0x6261ce);
+                canvas = (cache = this.nameCache = cacheText(this.nameCache, this.namePart, nicknameColors[this.colorIndexName], nicknameStrokeColors[this.colorIndexName], realSize = globalSize)).canvas;
+                if ((currentScale = realSize / (cache.size * cache.appliedScale)) != previousScale) {
+                    ctx.scale(currentScale / previousScale, currentScale / previousScale);
                 }
-                _0x2d721a.drawImage(_0x29e8fb, _0x4631dd / _0xe4a380 - _0x29e8fb.width / 2, _0x3ddd98 / _0xe4a380 - _0x29e8fb.height / 2);
-                _0x6261ce = _0xe4a380;
-                _0x3ddd98 += _0x29e8fb.height * _0xe4a380 / 1.5 + 4;
+                ctx.drawImage(canvas, x / currentScale - canvas.width / 2, y / currentScale - canvas.height / 2);
+                previousScale = currentScale;
+                y += canvas.height * currentScale / 1.5 + 4;
             }
         }
         if (_0x5b915d) {
-            _0x5cbb4d = ~~(_0x1eaef0 / 2 + 0.5);
-            _0x29e8fb = (_0x1be03d = this.massCache = ((cache, value, size) => {
+            realSize = ~~(globalSize / 2 + 0.5);
+            canvas = (cache = this.massCache = ((cache, value, size) => {
                 if (cache) {
                     if (
                         cache.value != value ||
@@ -4836,11 +4833,11 @@ class Cell {
                     });
                 }
                 return cache;
-            })(this.massCache, (~~(this.size * this.size * 0.01)).toString(), _0x5cbb4d)).canvas;
-            if ((_0xe4a380 = _0x5cbb4d / (_0x1be03d.size * _0x1be03d.appliedScale)) != _0x6261ce) {
-                _0x2d721a.scale(_0xe4a380 / _0x6261ce, _0xe4a380 / _0x6261ce);
+            })(this.massCache, (~~(this.size * this.size * 0.01)).toString(), realSize)).canvas;
+            if ((currentScale = realSize / (cache.size * cache.appliedScale)) != previousScale) {
+                ctx.scale(currentScale / previousScale, currentScale / previousScale);
             }
-            _0x2d721a.drawImage(_0x29e8fb, _0x4631dd / _0xe4a380 - _0x29e8fb.width / 2, _0x3ddd98 / _0xe4a380 - _0x29e8fb.height / 2);
+            ctx.drawImage(canvas, x / currentScale - canvas.width / 2, y / currentScale - canvas.height / 2);
         }
     }
     drawMinimapCell(_0x449d3e) {
@@ -6771,8 +6768,7 @@ function wsOnMessage(_0x2ba470) {
             }
             break;
         case 103:
-            _0x31ab56 = pkt.getUint16();
-            $("#refCount").text(_0x31ab56);
+            $("#refCount").text(pkt.getUint16());
             break;
         case 104:
             _0x411213(1);
@@ -6873,12 +6869,8 @@ function wsOnMessage(_0x2ba470) {
             break;
         case 111:
             _0x435e7a = pkt.getUint16();
-            for (i = 0; i < _0x435e7a; ++i) {
-                var _0x395b2d = pkt.getUint16();
-                var _0x4847d6 = pkt.getUint16();
-                var _0x3ac0d3 = pkt.getUint16();
-                $("#serverPlayers" + _0x395b2d).text(_0x4847d6 + "/" + _0x3ac0d3);
-            }
+            for (i = 0; i < _0x435e7a; i++)
+                $("#serverPlayers" + pkt.getUint16()).text(pkt.getUint16() + "/" + pkt.getUint16());
             break;
         case 112:
             _0x26baf3 = pkt.getUint8();
