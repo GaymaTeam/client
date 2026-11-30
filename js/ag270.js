@@ -547,7 +547,7 @@ window.onload = function() {
             _0x5a2fbe();
         }
     });
-    $(document).on("shown.bs.tab", "#menugold a[data-toggle=\"tab\"]", function() {
+    $(document).on("shown.bs.tab", '#menugold a[data-toggle="tab"]', function() {
         _0x39d606($("#skinsOwnedTab").hasClass("active") ? 5 : $("#skinsCustomTab").hasClass("active") ? 4 : $("#skinsVIPTab").hasClass("active") ? 3 : $("#skinsBuyTab").hasClass("active") ? 2 : $("#skinsLevelTab").hasClass("active") ? 1 : 0);
     });
     _0x2216eb.onclick = function(_0xd6bc5) {
@@ -1706,9 +1706,9 @@ function _0x460313() {
                 var _0x5e3793 = '';
                 for (var _0x3577b3 = _0x5e5c13.length - 1; 0 <= _0x3577b3; _0x3577b3--) {
                     var _0x392bfc = "contextUnmute" + _0x3577b3.toString();
-                    _0x5e3793 += "<li id=\"" + _0x392bfc + "\" class=\"contextmenu-item enabled\"><p></p></li>";
+                    _0x5e3793 += '<li id="' + _0x392bfc + '" class="contextmenu-item enabled"><p></p></li>';
                 }
-                _0x5e3793 = _0x5e3793 + "<hr><li id=\"contextUnmuteAll\" class=\"contextmenu-item enabled\"><p>Unmute All</p></li>";
+                _0x5e3793 = _0x5e3793 + '<hr><li id="contextUnmuteAll" class="contextmenu-item enabled"><p>Unmute All</p></li>';
                 _0x19fdd4.contextUnmuteAll = null;
                 $("#contextSubMenu > ul").html(_0x5e3793);
                 for (_0x3577b3 = 0; _0x3577b3 < _0x5e5c13.length; _0x3577b3++) {
@@ -1724,22 +1724,24 @@ function _0x460313() {
                 _0x19fdd4 = {};
                 _0x5e3793 = '';
                 if (0 < moderator_level || _0x6dd07a) {
-                    _0x5e3793 += "<hr><li id=\"contextWarn\" class=\"contextmenu-item enabled\"><p>Warn user</p></li><hr><li id=\"contextWarnFreeze\" class=\"contextmenu-item enabled\"><p>Freeze teamer</p></li><hr><li id=\"contextMuteUser\" class=\"contextmenu-item enabled\"><p>Mute (unmute on disconnect)</p></li><hr>";
+                    _0x5e3793 += '<hr><li id="contextWarn" class="contextmenu-item enabled"><p>Warn user</p></li><hr><li id="contextWarnFreeze" class="contextmenu-item enabled"><p>Freeze teamer</p></li><hr><li id="contextMuteUser" class="contextmenu-item enabled"><p>Mute (unmute on disconnect)</p></li><hr>';
                     if (0 < moderator_level) {
-                        _0x5e3793 += "<li id=\"contextMuteUserIp\" class=\"contextmenu-item enabled\"><p>Mute by IP</p></li><hr><li id=\"contextBanUser\" class=\"contextmenu-item enabled\"><p>Ban ip 24h</p></li><hr><li id=\"contextBanUserAcc\" class=\"contextmenu-item enabled\"><p>Ban acc 1h</p></li><hr><li id=\"contextBanUserAcc2\" class=\"contextmenu-item enabled\"><p>Ban acc 24h</p></li><hr><li id=\"contextBanUserAcc3\" class=\"contextmenu-item enabled\"><p>Ban acc 72h</p></li><hr>";
+                        _0x5e3793 += '<li id="contextMuteUserIp" class="contextmenu-item enabled"><p>Mute by IP</p></li><hr><li id="contextBanUser" class="contextmenu-item enabled"><p>Ban ip 24h</p></li><hr><li id="contextBanUserAcc" class="contextmenu-item enabled"><p>Ban acc 1h</p></li><hr><li id="contextBanUserAcc2" class="contextmenu-item enabled"><p>Ban acc 24h</p></li><hr><li id="contextBanUserAcc3" class="contextmenu-item enabled"><p>Ban acc 72h</p></li><hr>';
                     }
-                    _0x5e3793 += "<li id=\"contextRmshout\" class=\"contextmenu-item enabled\"><p>/rmshout (remove megashout)</p></li><hr><li id=\"contextBanShout\" class=\"contextmenu-item enabled\"><p>/banshout (ban prev shout 2hrs)</p></li><hr><li id=\"contextLastShout\" class=\"contextmenu-item enabled\"><p>/lastshout (see last shout)</p></li>";
-                    _0x19fdd4.contextWarn = 0;
-                    _0x19fdd4.contextWarnFreeze = 1;
-                    _0x19fdd4.contextMuteUser = 2;
-                    _0x19fdd4.contextMuteUserIp = 3;
-                    _0x19fdd4.contextBanUser = 4;
-                    _0x19fdd4.contextBanUserAcc = 5;
-                    _0x19fdd4.contextBanUserAcc2 = 6;
-                    _0x19fdd4.contextBanUserAcc3 = 7;
-                    _0x19fdd4.contextRmshout = 8;
-                    _0x19fdd4.contextBanShout = 9;
-                    _0x19fdd4.contextLastShout = 10;
+                    _0x5e3793 += '<li id="contextRmshout" class="contextmenu-item enabled"><p>/rmshout (remove megashout)</p></li><hr><li id="contextBanShout" class="contextmenu-item enabled"><p>/banshout (ban prev shout 2hrs)</p></li><hr><li id="contextLastShout" class="contextmenu-item enabled"><p>/lastshout (see last shout)</p></li>';
+                    _0x19fdd4 = {
+                        contextWarn: 0,
+                        contextWarnFreeze: 1,
+                        contextMuteUser: 2,
+                        contextMuteUserIp: 3,
+                        contextBanUser: 4,
+                        contextBanUserAcc: 5,
+                        contextBanUserAcc2: 6,
+                        contextBanUserAcc3: 7,
+                        contextRmshout: 8,
+                        contextBanShout: 9,
+                        contextLastShout: 10
+                    };
                     $("#contextSubMenu > ul").html(_0x5e3793);
                     $("#contextSubMenu").removeClass("compact");
                     _0x337253(_0x1f7dac);
@@ -1766,23 +1768,23 @@ function _0x460313() {
                 _0x337253(_0x1f7dac);
                 break;
 
-                function _0x2871e8(_0x45dc63) {
-                    if ('' != _0x5e3793 && _0x45dc63.length) {
+                function _0x2871e8(settings) {
+                    if ('' != _0x5e3793 && settings.length) {
                         _0x5e3793 += "<hr>";
                     }
-                    for (var i = 0; i < _0x45dc63.length; i++) {
-                        var _0x295ebf = _0x45dc63.eq(i);
+                    for (let i = 0; i < settings.length; i++) {
+                        var _0x295ebf = settings.eq(i);
                         var _0x3b7ddc = _0x295ebf.is(":checked");
                         var _0x4bafb5 = _0x295ebf.is(":disabled");
                         var _0x5f1bed = _0x295ebf.next("span").html() || " ";
                         var _0x2e30cb = "contextSetting" + (_0x628eb5 + i).toString();
                         _0x19fdd4[_0x2e30cb] = _0x295ebf;
-                        _0x5e3793 += "<li id=\"" + _0x2e30cb + "\" class=\"contextmenu-item " + (_0x4bafb5 ? '' : "enabled") + "\">" + (_0x3b7ddc ? "<div class=\"context-icon context-icon-checked\"></div>" : '') + "<p>" + _0x5f1bed + "</p></li>";
+                        _0x5e3793 += `<li id="${_0x2e30cb}" class="contextmenu-item ${_0x4bafb5 ? '' : "enabled"}">${_0x3b7ddc ? '<div class="context-icon context-icon-checked"></div>' : ''}<p>${_0x5f1bed}</p></li>`;
                         if ("cCustomBack" == _0x295ebf[0].id) {
-                            _0x5e3793 += "<li id=\"contextSettingSetBackground\" class=\"contextmenu-item enabled\"><p> Set Background...</p></li>";
+                            _0x5e3793 += '<li id="contextSettingSetBackground" class="contextmenu-item enabled"><p> Set Background...</p></li>';
                         }
                     }
-                    _0x628eb5 += _0x45dc63.length;
+                    _0x628eb5 += settings.length;
                 }
             case "contextEmotes":
                 var _0x3127d7 = {
@@ -1818,7 +1820,7 @@ function _0x460313() {
                 if (isFirefox) {
                     window.open(_0x36455f, "_blank", _0x554124);
                 } else if (_0x30c2e5 = window.open('', "_blank", _0x554124)) {
-                    _0x30c2e5.document.writeln("<html><head><title>Screenshot</title><style>@media(min-width:" + Math.max(_0x453f45.width - 200, 100) + "px){img{width:" + _0x453f45.width + "px;}}</style></head><body style=\"margin:0px;background:#000;\"><img width=\"100%\" src=\"" + _0x36455f + "\" style=\"max-width:" + _0x453f45.width + "px;max-height:" + _0x453f45.height + "px;\"></body></html>");
+                    _0x30c2e5.document.writeln(`<html><head><title>Screenshot</title><style>@media(min-width:${Math.max(_0x453f45.width - 200, 100)}px){img{width:${_0x453f45.width}px;}}</style></head><body style="margin:0px;background:#000;"><img width="100%" src="${_0x36455f}" style="max-width:${_0x453f45.width}px;max-height:${_0x453f45.height}px;"></body></html>`);
                     _0x30c2e5.document.location.href = "#";
                     _0x30c2e5.document.close();
                 }
@@ -2057,7 +2059,7 @@ function _0x23a624(_0x5c9470) {
     var _0x55abab;
     if (_0x5c9470) {
         _0x4a7f30 = _0x5c9470.toLowerCase();
-        if (!(_0xde408[_0x4a7f30] || _0x4a7f30 == _0xea465f.toLowerCase())) {
+        if (!(_0xde408[_0x4a7f30] || _0x4a7f30 == username.toLowerCase())) {
             (_0x55abab = document.createElement("div")).setAttribute("class", "chat-tab");
             _0x55abab.setAttribute("data-category", "2");
             _0x55abab.setAttribute("data-username", _0x5c9470.toString());
@@ -2110,7 +2112,7 @@ function updateTab(_0x5b1a3b) {
             if (0 == _0xd835b8) {
                 $("#chtTabs").find("div").not("#chtTabPublic").removeClass("blink").addClass("semi-selected");
             } else if (2 == _0xd835b8 && '' == _0x1723aa) {
-                $("#chtTabs").find("[data-username!=\"\"]").removeClass("blink").addClass("semi-selected");
+                $("#chtTabs").find('[data-username!=""]').removeClass("blink").addClass("semi-selected");
             }
             _0x4cb089 = true;
         }
@@ -2228,8 +2230,16 @@ function _0x24f2c9(a, b) {
 function onPlayerDeath() {
     _0x6da0af();
     _0x492dec();
-    if (!(3 != ++_0x5a219c && 4 != _0x5a219c && 7 != _0x5a219c && 9 != _0x5a219c && 11 != _0x5a219c && 12 != _0x5a219c && 16 != _0x5a219c || isLoggedIn)) {
-        curserMessage(3 == _0x5a219c || 11 == _0x5a219c ? "Hey you! You really should register an agma.io account! It will let you save your progress, level up, and lots of more features and benefits!" : "To register an account, press esc (main menu) and on the left side of the screen press \"register\". It takes 1 minute, and you will have loads of benefits!", false, false, 1, 20);
+    if ((
+        3 == ++_0x5a219c ||
+        4 == _0x5a219c ||
+        7 == _0x5a219c ||
+        9 == _0x5a219c ||
+        11 == _0x5a219c ||
+        12 == _0x5a219c ||
+        16 == _0x5a219c
+    ) && !isLoggedIn) {
+        curserMessage(3 == _0x5a219c || 11 == _0x5a219c ? "Hey you! You really should register an agma.io account! It will let you save your progress, level up, and lots of more features and benefits!" : 'To register an account, press esc (main menu) and on the left side of the screen press "register". It takes 1 minute, and you will have loads of benefits!', false, false, 1, 20);
     }
     shuffleGameAds();
     if (0 < _0x255800.length) {
@@ -2364,7 +2374,7 @@ function _0x13d7e0() {
         _0x2032b6 = [];
         _0x5bdc9e = [];
         customServerInfos = _0x634c41 = _0x4eac2b = null;
-        _0x170269 = _0x5b6b18 = '';
+        loginPassword = loginUsername = '';
         _0x522c0e();
         isMouseFixed = _0x11c29c = _0x52da56 = _0x506037 = _0x43802f = _0x53176c = !(_0x568853 = -1);
         server360ShotEnabled = true;
@@ -2536,7 +2546,7 @@ function _0x215896() {
             var _0xf261be;
             var _0x416571;
             var _0x40d243;
-            var _0x1e1569;
+            var i;
             var _0x19f04f = ~~(Math.max(18 * Math.min(1.6 * clientHeight, clientWidth, 1400) / 1400, 8) + 0.5);
             var _0x2d45ca = ~~(Math.max(200 * Math.min(1.6 * clientHeight, clientWidth, 1400) / 1400, 90) + 0.5) / 200;
             var _0x139239 = ~~(200 * _0x2d45ca + 0.5);
@@ -2562,22 +2572,22 @@ function _0x215896() {
             if (_0x634c41) {
                 if (0 < _0x634c41.length) {
                     _0x5e49f7.scale(_0x2d45ca, _0x2d45ca);
-                    for (_0x1e1569 = _0x1fd0b5 = _0x416571 = _0x40d243 = 0; _0x1e1569 < _0x634c41.length; ++_0x1e1569) {
-                        _0xf261be = _0x1fd0b5 + _0x634c41[_0x1e1569] * Math.PI * 2;
-                        _0x5e49f7.fillStyle = _0x21d872[_0x1e1569];
+                    for (i = _0x1fd0b5 = _0x416571 = _0x40d243 = 0; i < _0x634c41.length; ++i) {
+                        _0xf261be = _0x1fd0b5 + _0x634c41[i] * Math.PI * 2;
+                        _0x5e49f7.fillStyle = teamColors[i];
                         _0x5e49f7.beginPath();
                         _0x5e49f7.moveTo(_0x139239 / 2 / _0x2d45ca, 140);
                         _0x5e49f7.arc(_0x139239 / 2 / _0x2d45ca, 140, 80, _0x1fd0b5, _0xf261be, false);
                         _0x5e49f7.fill();
                         _0x1fd0b5 = _0xf261be;
-                        if (_0x634c41[_0x1e1569] > _0x40d243) {
-                            _0x40d243 = _0x634c41[_0x1e1569];
-                            _0x416571 = _0x1e1569;
+                        if (_0x634c41[i] > _0x40d243) {
+                            _0x40d243 = _0x634c41[i];
+                            _0x416571 = i;
                         }
                     }
                     _0x5e49f7.beginPath();
                     _0x5e49f7.arc(22, 22, 11, 0, 2 * Math.PI, false);
-                    _0x5e49f7.fillStyle = _0x21d872[_0x416571];
+                    _0x5e49f7.fillStyle = teamColors[_0x416571];
                     _0x5e49f7.fill();
                 }
             } else {
@@ -2626,19 +2636,19 @@ function _0x215896() {
                     _0x5e49f7.restore();
                 }
                 if (_0x2332bb) {
-                    for (_0x1e1569 = 0; _0x1e1569 < leaderboard.length; ++_0x1e1569) {
-                        if (!(_0x15f2d8 = leaderboard[_0x1e1569]).empty) {
+                    for (i = 0; i < leaderboard.length; ++i) {
+                        if (!(_0x15f2d8 = leaderboard[i]).empty) {
                             _0x1fd0b5 = _0x15f2d8.name;
                             _0xf261be = _0x15f2d8.textcolor;
                             _0x416571 = _0x15f2d8.pos;
                             if (!_0x4a720f) {
-                                _0x1fd0b5 = (0 < _0x416571 ? _0x416571 : _0x1e1569 + 1) + ". " + (_0x1fd0b5 = _0x1fd0b5 || "Agma.io Player");
+                                _0x1fd0b5 = (0 < _0x416571 ? _0x416571 : i + 1) + ". " + (_0x1fd0b5 = _0x1fd0b5 || "Agma.io Player");
                             }
                             _0x5e49f7.font = _0x19f04f + "px Ubuntu, serif";
                             _0x40d243 = _0x5e49f7.measureText(_0x1fd0b5).width;
                             _0x5e49f7.font = _0x19f04f + "px Ubuntu";
                             _0x5e49f7.fillStyle = 1 == _0xf261be ? "#FFAAAA" : 2 == _0xf261be ? "#FFCCAA" : 3 == _0xf261be ? gameSettings.sDark ? "#777777" : "#A0A0A0" : "#FFFFFF";
-                            _0x5e49f7.fillText(_0x1fd0b5, ~~((_0x4a720f ? Math.max((_0x139239 - _0x40d243) / 2, 5 * _0x2d45ca) : 5 * _0x2d45ca) + 0.5), ~~((61 + 25 * _0x1e1569) * _0x2d45ca + 0.5));
+                            _0x5e49f7.fillText(_0x1fd0b5, ~~((_0x4a720f ? Math.max((_0x139239 - _0x40d243) / 2, 5 * _0x2d45ca) : 5 * _0x2d45ca) + 0.5), ~~((61 + 25 * i) * _0x2d45ca + 0.5));
                         }
                     }
                 }
@@ -6042,7 +6052,7 @@ function wsOnMessage(_0x2ba470) {
                 }, 240000);
             } else if ("gg_lastman" == _0x5e72c3) {
                 $("#gamemode_messages").fadeIn(1000);
-                $("#gamemode_messages").html("<img src=\"./img/animations/last_man.png\" style=\"position: absolute; top: 60px; left: 50%; transform: translate(-50%, 0%) rotate(-14deg); width: 425px; z-index: 200; -webkit-filter: drop-shadow(1px 1px 2px rgba(0,0,0,1)); filter: drop-shadow(1px 1px 2px rgba(0,0,0,1));\">");
+                $("#gamemode_messages").html('<img src="./img/animations/last_man.png" style="position:absolute;top:60px;left:50%;transform:translate(-50%,0%) rotate(-14deg);width:425px;z-index:200;-webkit-filter:drop-shadow(1px 1px 2px rgba(0,0,0,1));filter:drop-shadow(1px 1px 2px rgba(0,0,0,1));">');
                 $("#gamemode_messages").animate({ zoom: 0.8 }, 400).delay(100).animate({ zoom: 1 }, 400);
                 $("#gamemode_messages").o(100, 20, 10);
                 $("#gamemode_messages").fadeOut(1000);
@@ -6209,41 +6219,30 @@ function wsOnMessage(_0x2ba470) {
                 case 1:
                     $("#login").fadeOut("slow", function() {});
                     isLoggedIn = true;
+                    localStorage.setItem("username", username = loginUsername);
+                    localStorage.setItem(md5(localStorage.drum ||= (2000000000 * Math.random() | 0).toString()), loginPassword);
                     _0x186b83 = 0;
-                    if ((_0xea465f = _0x5b6b18).toLowerCase() != _0x4506fc.toLowerCase()) {
-                        _0x5b3bf2();
-                    }
-                    if (_0xea465f.toLowerCase() != _0x5cff0f.toLowerCase()) {
-                        _0x464ade();
-                    }
-                    localStorage.setItem("username", _0x5b6b18);
-                    localStorage.setItem("password", _0x1fe290(md5(_0x5b6b18)));
-                    if (gameSettings.user.toLowerCase() == _0xea465f.toLowerCase()) {
+                    if (username.toLowerCase() != _0x4506fc.toLowerCase()) _0x5b3bf2();
+                    if (username.toLowerCase() != _0x5cff0f.toLowerCase()) _0x464ade();
+                    if (username.toLowerCase() == gameSettings.user.toLowerCase()) {
                         if (gameSettings.skinId)
                             _0x5df715(gameSettings.skinId);
                         if (gameSettings.wearablesSelected.length)
                             overwriteWearables(gameSettings.wearablesSelected);
                     }
-                    if (null === (_0x5bff26 = localStorage.getItem("drum"))) {
-                        _0x5bff26 = (~~(2000000000 * Math.random())).toString();
-                        localStorage.setItem("drum", _0x5bff26);
-                    }
-                    localStorage.setItem(md5(_0x5bff26), _0x170269);
-                    if (_0xea465f.toLowerCase() != _0x3ebb17.toLowerCase()) {
-                        $("#friendDialogMessage").text("Loading...");
-                    }
-                    if (_0x363e25) {
+                    if (username.toLowerCase() != _0x3ebb17.toLowerCase()) $("#friendDialogMessage").text("Loading...");
+                    if (isFriendListOpened) {
                         if (_0x3f3ed9) {
                             clearInterval(_0x3f3ed9);
                             _0x3f3ed9 = 0;
                         }
                         _0x3f3ed9 = setInterval(_0xbcbc52, 28000);
-                        if (_0xea465f.toLowerCase() != _0x3ebb17.toLowerCase()) {
+                        if (username.toLowerCase() != _0x3ebb17.toLowerCase()) {
                             _0xbcbc52();
                         } else {
                             clearInterval(_0x53e3b2);
                             _0x53e3b2 = setTimeout(function() {
-                                if (_0x363e25 && isLoggedIn && 5000 < Date.now() - _0x21e585) {
+                                if (isFriendListOpened && isLoggedIn && 5000 < Date.now() - _0x21e585) {
                                     _0xbcbc52();
                                 }
                             }, 5000);
@@ -6257,7 +6256,7 @@ function wsOnMessage(_0x2ba470) {
                     break;
                 case 2:
                     if (!isLoggedIn && Date.now() < _0x186b83) {
-                        _0x582d99 = setTimeout(autoLogin, 500, _0x5b6b18, _0x170269);
+                        _0x582d99 = setTimeout(autoLogin, 500, loginUsername, loginPassword);
                     } else {
                         $("#loginError p").replaceWith("<p>Your account is already logged in... <br>Please wait a couple seconds. Make sure you're not logged in on another tab.</p>");
                         $("#loginError").finish().fadeIn();
@@ -6290,7 +6289,7 @@ function wsOnMessage(_0x2ba470) {
                     break;
                 case 9:
                     $("#loginError").finish().hide();
-                    $("a[href=\"#home\"]").trigger("click");
+                    $('a[href="#home"]').trigger("click");
                     $("#registerSuccess").fadeIn("slow").delay(10000).fadeOut("slow");
                     $("#password").val('');
                     $("#email").val('');
@@ -6367,7 +6366,7 @@ function wsOnMessage(_0x2ba470) {
             _0x107e7f = pkt.getUint32();
             var _0x280d4d = pkt.getUint32();
             var _0x5e72c3 = pkt.getString();
-            _0xea465f = _0x5e72c3;
+            username = _0x5e72c3;
             _0x11c620();
             if (isGoldMember) {
                 if (!$(".username").hasClass("goldBar")) {
@@ -6448,9 +6447,9 @@ function wsOnMessage(_0x2ba470) {
             } else {
                 $("#roleSettings").hide();
             }
-            $(".username p").replaceWith("<p>" + _0xea465f + "</p>");
+            $(".username p").replaceWith("<p>" + username + "</p>");
             $("#coinsUserId2").val(_0x107e7f);
-            $("#userCoins2").text(_0xea465f);
+            $("#userCoins2").text(username);
             $("#referral").val(window.location.protocol + "//agma.io/?ref=" + _0x280d4d);
             if (!_0x57f39f) {
                 if (Math.random() < 0.05) {
@@ -6642,10 +6641,10 @@ function wsOnMessage(_0x2ba470) {
             } else if (2 & _0x3988b2) {
                 _0x23a624(_0x4c6837);
                 _0x23a624(_0x3626db);
-                if (_0x4c6837.toLowerCase() != _0xea465f.toLowerCase()) {
+                if (_0x4c6837.toLowerCase() != username.toLowerCase()) {
                     playSounds("sounds/bleep.mp3", 0.1);
                 }
-                _0x469523 = _0x4c6837.toLowerCase() != _0xea465f.toLowerCase() ? _0xde408[_0x4c6837.toLowerCase()] : _0xde408[_0x3626db.toLowerCase()];
+                _0x469523 = _0x4c6837.toLowerCase() != username.toLowerCase() ? _0xde408[_0x4c6837.toLowerCase()] : _0xde408[_0x3626db.toLowerCase()];
             }
             if (_0x469523 && (_0x469523 = $(_0x469523)) && !_0x469523.hasClass("selected") && !_0x469523.hasClass("semi-selected")) {
                 _0x469523.addClass("blink");
@@ -6683,7 +6682,7 @@ function wsOnMessage(_0x2ba470) {
                 }
             }
             _0x21e585 = Date.now();
-            if (!(friendListChanged = _0x5e7de3.length != _0x468d84.length || _0x5b3d82 != isLoggedIn || _0xea465f.toLowerCase() != _0x3ebb17.toLowerCase())) {
+            if (!(friendListChanged = _0x5e7de3.length != _0x468d84.length || _0x5b3d82 != isLoggedIn || username.toLowerCase() != _0x3ebb17.toLowerCase())) {
                 for (i = 0; i < _0x468d84.length; ++i) {
                     var _0x868215 = _0x468d84[i];
                     var _0x383d32 = _0x5e7de3[i];
@@ -6696,7 +6695,7 @@ function wsOnMessage(_0x2ba470) {
             if (friendListChanged) {
                 _0x468d84 = _0x5e7de3;
                 _0x5b3d82 = isLoggedIn;
-                _0x3ebb17 = _0xea465f;
+                _0x3ebb17 = username;
                 _0x3e53e0 = _0x4ccd03;
                 _0x6c92d3 = _0x3f3103;
                 _0xd85888 = _0x87b38a;
@@ -6909,7 +6908,7 @@ function wsOnMessage(_0x2ba470) {
                 }
                 _0x568cd2();
                 _0x1518ea = false;
-                _0x5cff0f = _0xea465f;
+                _0x5cff0f = username;
             }
             break;
         case 115:
@@ -6958,7 +6957,7 @@ function wsOnMessage(_0x2ba470) {
                 }
                 _0x2aa794();
                 _0x64a0d5 = false;
-                _0x4506fc = _0xea465f;
+                _0x4506fc = username;
             }
             break;
         case 116:
@@ -7075,7 +7074,7 @@ function wsOnMessage(_0x2ba470) {
             pingTime = pkt.getUint16();
             _0x1a6afb = false;
             if (gameSettings.sFPS) {
-                $("#ping").html("<span style=\"color:" + (150 < pingTime ? "#f44" : 100 < pingTime ? "#fa4" : "#2d2") + ";\">" + pingTime + "<span style=\"font-size:12px;\">ms</span></span>");
+                $("#ping").html(`<span style="color:${150 < pingTime ? '#f44' : 100 < pingTime ? '#fa4' : '#2d2'};">${pingTime}<span style="font-size:12px;">ms</span></span>`);
             }
             break;
         case 132:
@@ -7206,13 +7205,13 @@ function _0x1afbd7() {
 }
 
 function _0x2e104c() {
-    if (_0x363e25) {
+    if (isFriendListOpened) {
         document.getElementById("friendAddInput").blur();
         $("#friendDialog").stop(true, false).removeClass("shown").css({
             width: '',
             height: ''
         }).delay(200).hide(0);
-        _0x363e25 = false;
+        isFriendListOpened = false;
         if (_0x3f3ed9) {
             clearInterval(_0x3f3ed9);
             _0x3f3ed9 = 0;
@@ -7222,9 +7221,9 @@ function _0x2e104c() {
             width: 0 < _0x2de48c ? _0x2de48c + "px" : '',
             height: 0 < _0x517404 ? _0x517404 + "px" : ''
         }).delay(300).show(0, _0x4d3094);
-        _0x363e25 = true;
+        isFriendListOpened = true;
         if (!_0x3f3ed9) {
-            if (5000 < Date.now() - _0x21e585 || _0x5b3d82 != isLoggedIn || _0xea465f.toLowerCase() != _0x3ebb17.toLowerCase()) {
+            if (5000 < Date.now() - _0x21e585 || _0x5b3d82 != isLoggedIn || username.toLowerCase() != _0x3ebb17.toLowerCase()) {
                 _0xbcbc52();
             }
             _0x3f3ed9 = setInterval(_0xbcbc52, 28000);
@@ -7260,7 +7259,7 @@ function _0x4d3094() {
     var _0x5dd920 = gameSettings.sLeaderboard ? 20 + ~~(200 * _0x5dd920 + 0.5) : 10;
     $("#btnFriends").css("right", _0x5dd920 + "px");
     var _0x4abb41 = $("#friendDialog");
-    _0x4ebe0d = _0x363e25 ? (_0x22af33 = _0x4abb41.outerHeight() * (_0x4386c1 ? 0.7 : 1), _0x39f84e = _0x4abb41.outerWidth() * (_0x4386c1 ? 0.7 : 1), _0x5990ff = (_0x4ebe0d = _0x4abb41.offset()).top, _0x4ebe0d = _0x4ebe0d.left, _0x5990ff = Math.clamp(_0x5990ff, 0, clientHeight - _0x22af33), Math.clamp(clientWidth - _0x4ebe0d - _0x39f84e, 0, clientWidth - _0x39f84e)) : (_0x5990ff = 12 + (_0x22af33 = _0x4386c1 ? 28 : 40), _0x4386c1 ? 0 : _0x5dd920 + _0x22af33);
+    _0x4ebe0d = isFriendListOpened ? (_0x22af33 = _0x4abb41.outerHeight() * (_0x4386c1 ? 0.7 : 1), _0x39f84e = _0x4abb41.outerWidth() * (_0x4386c1 ? 0.7 : 1), _0x5990ff = (_0x4ebe0d = _0x4abb41.offset()).top, _0x4ebe0d = _0x4ebe0d.left, _0x5990ff = Math.clamp(_0x5990ff, 0, clientHeight - _0x22af33), Math.clamp(clientWidth - _0x4ebe0d - _0x39f84e, 0, clientWidth - _0x39f84e)) : (_0x5990ff = 12 + (_0x22af33 = _0x4386c1 ? 28 : 40), _0x4386c1 ? 0 : _0x5dd920 + _0x22af33);
     _0x4abb41.css({
         right: _0x4ebe0d + "px",
         top: _0x5990ff + "px"
@@ -7274,7 +7273,7 @@ function _0x569497(_0x429c2c) {
     var _0x5b76e2 = $("#friendDialog");
 
     function _0xaea786(_0x4fa54d) {
-        if (_0x363e25) {
+        if (isFriendListOpened) {
             _0x5b76e2.css({
                 right: clientWidth - (_0x4fa54d.pageX - _0x46fcff) + "px",
                 top: _0x4fa54d.pageY - _0x38035e + "px"
@@ -7317,7 +7316,7 @@ function _0x20ddff(_0x22b948) {
     var _0x48b630 = $("#friendDialog");
 
     function _0x135ea0(_0x1e003d) {
-        if (_0x363e25) {
+        if (isFriendListOpened) {
             _0x2de48c = Math.clamp(_0x3caddb + (_0x1e003d.clientX - _0x330bf8) / (_0x4386c1 ? 0.7 : 1), 200, clientWidth);
             _0x517404 = Math.clamp(_0x36ed80 + (_0x1e003d.clientY - _0x25ffd4) / (_0x4386c1 ? 0.7 : 1), 240, clientHeight);
             _0x48b630.css({
@@ -7415,7 +7414,7 @@ function _0x58e393() {
     var _0x586196 = $("#menugold");
     if (_0x586196.length) {
         if (!$("#skinsOwnedTab").length) {
-            _0x66d086 = "<li id=\"skinsOwnedTab\"><a data-toggle=\"tab\" href=\"#skinsOwned\">Owned</a></li>";
+            _0x66d086 = '<li id="skinsOwnedTab"><a data-toggle="tab" href="#skinsOwned">Owned</a></li>';
             if (!(_0x292201 = _0x586196.find("li").first().parent()).length) {
                 _0x292201 = _0x586196;
             }
@@ -7432,7 +7431,7 @@ function _0x58e393() {
                 var _0x232ec3 = $("#skinsOwned");
                 if (!_0x232ec3.length) {
                     if ((_0x29ba1f = $("#skinBrowser")).length) {
-                        _0x29ba1f.append("<div id=\"skinsOwned\" class=\"tab-pane fade\"><div class=\"skin-data\"><p style=\"padding:10px;opacity:0.9;\">Loading owned skins...</p></div></div>");
+                        _0x29ba1f.append('<div id="skinsOwned" class="tab-pane fade"><div class="skin-data"><p style="padding:10px;opacity:0.9;">Loading owned skins...</p></div></div>');
                         _0x232ec3 = $("#skinsOwned");
                     }
                     _0x16de9b = function() {
@@ -7935,7 +7934,7 @@ window.showSkin = function(_0x56bb91, _0x263a38) {
     function _0x456666() {
         var _0x16e8da;
         var _0x39e0a6;
-        if (!_0xc4a55e && (0 < (_0x16e8da = $("#skinContainer" + _0x56bb91).closest("#skinBrowser div.tab-pane")).length ? _0x39e0a6 = $("#menugold li a[href=\"#" + _0x16e8da[0].id + "\"]") : 0 < (_0x16e8da = $("#skinBrowser div.publicskins-page-content:contains(skinContainer" + _0x56bb91 + ")")).length && (showPublicSkinsPage(_0x16e8da[0].id.substring(22)), _0x39e0a6 = $("#skinsCustomTab a")), _0x39e0a6)) {
+        if (!_0xc4a55e && (0 < (_0x16e8da = $("#skinContainer" + _0x56bb91).closest("#skinBrowser div.tab-pane")).length ? _0x39e0a6 = $('#menugold li a[href="#' + _0x16e8da[0].id + '"]') : 0 < (_0x16e8da = $("#skinBrowser div.publicskins-page-content:contains(skinContainer" + _0x56bb91 + ")")).length && (showPublicSkinsPage(_0x16e8da[0].id.substring(22)), _0x39e0a6 = $("#skinsCustomTab a")), _0x39e0a6)) {
             if (!(_0xc4a55e = _0x39e0a6.parent("li").hasClass("active"))) {
                 _0x39e0a6.one("shown.bs.tab", function() {
                     _0xc4a55e = true;
@@ -7995,7 +7994,7 @@ window.showSkin = function(_0x56bb91, _0x263a38) {
             var _0x20a24c;
             var _0x94b26f = $("#skinContainer" + _0x56bb91).closest("#skinBrowser div.tab-pane");
             if (0 < _0x94b26f.length) {
-                _0x20a24c = $("#menugold li a[href=\"#" + _0x94b26f[0].id + "\"]");
+                _0x20a24c = $('#menugold li a[href="#' + _0x94b26f[0].id + '"]');
             } else if (0 < (_0x94b26f = $("#skinBrowser div.publicskins-page-content:contains(skinContainer" + _0x56bb91 + ")")).length) {
                 showPublicSkinsPage(_0x94b26f[0].id.substring(22));
                 _0x20a24c = $("#skinsCustomTab a");
@@ -8308,7 +8307,7 @@ var _0x3a188d = function(_0x3d9c37) {
     var _0x53278f = _0x3d9c37 - _0x18fde3;
     if (gameSettings.sFPS && (_0x2b6e3f++, 1000 < (_0x4fa646 = _0x4fa646) - _0x22a146)) {
         _0xe31776 = _0x451215 = ~~(1000 * _0x2b6e3f / (_0x4fa646 - _0x22a146) + 0.5);
-        $("#fps").html("<span style=\"color:" + (_0x451215 < 30 ? "#f44" : _0x451215 < 50 ? "#fa4" : "#2d2") + ";\">" + _0x451215 + "</span>");
+        $("#fps").html(`<span style="color:${_0x451215 < 30 ? "#f44" : _0x451215 < 50 ? "#fa4" : "#2d2"};">${_0x451215}</span>`);
         _0x22a146 = _0x4fa646;
         _0x2b6e3f = 0;
     }
@@ -8405,7 +8404,7 @@ function _0x51c554() {
     $(".slide-box").css("transform", "scale(" + _0x5c60a6 + ")");
     _0x38c054(true, true);
     hideContextMenu();
-    if ((0 < _0x2de48c || 0 < _0x517404) && (_0x2de48c = Math.clamp(_0x2de48c, 200, clientWidth), _0x517404 = Math.clamp(_0x517404, 200, clientHeight), _0x363e25)) {
+    if ((0 < _0x2de48c || 0 < _0x517404) && (_0x2de48c = Math.clamp(_0x2de48c, 200, clientWidth), _0x517404 = Math.clamp(_0x517404, 200, clientHeight), isFriendListOpened)) {
         $("#friendDialog").css({
             width: _0x2de48c + "px",
             height: _0x517404 + "px"
@@ -8586,7 +8585,7 @@ function updateGamemodeSlideBox() {
     }
 }
 
-function _0x4c5e78(_0x310df0, _0x11afca, _0x2ae329, _0x1c6466, _0x3d20ab, _0x45aa8d, _0x3ad2de) {
+function _0x4c5e78(_0x310df0, description, image, difficulty, goal, timeLeft, progress) {
     if (_0x310df0) {
         if (2 == _0x310df0) {
             $("#challengeInfoBox").stop(true, false).show(0).addClass("visible");
@@ -8594,12 +8593,12 @@ function _0x4c5e78(_0x310df0, _0x11afca, _0x2ae329, _0x1c6466, _0x3d20ab, _0x45a
             _0x5ada9e = true;
             _0x38c054();
         }
-        $("#challengeDifficulty").html('<img src="./img/cstar.png">'.repeat(_0x1c6466));
-        $("#challengeDescription").html(_0x11afca);
-        $("#challengeProgress").text(_0x3ad2de);
-        $("#challengeGoal").text(_0x3d20ab);
-        if (_0x45aa8d) {
-            $("#challengeTimeLeft").text(_0x45aa8d);
+        $("#challengeDifficulty").html('<img src="./img/cstar.png">'.repeat(difficulty));
+        $("#challengeDescription").html(description);
+        $("#challengeProgress").text(progress);
+        $("#challengeGoal").text(goal);
+        if (timeLeft) {
+            $("#challengeTimeLeft").text(timeLeft);
         }
     } else {
         $("#challengeInfoContent").hide();
@@ -9269,10 +9268,10 @@ var _0x11f3e0;
 var _0x243c1f;
 var _0x123859;
 var isLoggedIn = false;
-var _0xea465f = '';
+var username = '';
 var _0x107e7f = _0x18fde3 = 0;
-var _0x5b6b18 = '';
-var _0x170269 = '';
+var loginUsername = '';
+var loginPassword = '';
 var _0x3c3250 = false;
 var _0x4cb089 = false;
 var _0x2c6f91 = false;
@@ -9378,7 +9377,7 @@ var _0x634c41 = null;
 var windowIsLoaded = false;
 var _0x2332bb = false;
 var inOverlay = true;
-var _0x21d872 = ["#F03030", "#30F030", "#606060", "#F0F030", "#20E8F8", "#F020E8", "#1060F0"];
+const teamColors = ["#F03030", "#30F030", "#606060", "#F0F030", "#20E8F8", "#F020E8", "#1060F0"];
 var customServerInfos = null;
 var _0x568853 = -1;
 var _0x521316 = 0;
@@ -9508,7 +9507,7 @@ var contextMenuVisible = false;
 var _0x218784 = false;
 var _0x5c9745 = false;
 var _0x561770 = false;
-var _0x363e25 = false;
+var isFriendListOpened = false;
 var _0x34cf3b = false;
 var _0x173277 = false;
 var _0x1a6d5d = false;
@@ -9623,8 +9622,8 @@ function _0x25616a(_0x4c87a1, _0x100e5c) {
 function login(username, password, shouldHash) {
     $("#password").val('');
     const hashedPassword = shouldHash ? password : md5(password);
-    _0x5b6b18 = username;
-    _0x170269 = hashedPassword;
+    loginUsername = username;
+    loginPassword = hashedPassword;
     if (isReady()) {
         new PacketWriter(5 + 2 * username.length + 2 * hashedPassword.length)
             .setUint8(2)
@@ -9645,11 +9644,7 @@ window.setCellsSplit = function() {
     $("#cellsAmount").text(mainPlayerCells.length);
 };
 window.setTopMass = function(_0x29926a) {
-    if (mainPlayerCells.length) {
-        $("#cellsAmount").css("color", "#2d2");
-    } else {
-        $("#cellsAmount").css("color", "#f44");
-    }
+    $("#cellsAmount").css("color", mainPlayerCells.length ? "#2d2" : "#f44");
     $("#topMass").css("color", "#2d2").text(Intl.NumberFormat("en-US").format(Math.round(~~(_0x29926a / 100))));
 };
 window.playSounds = function(src, volume, offset) {
@@ -10150,20 +10145,23 @@ window.setCustomColorName = function(_0x31b40d) {
 };
 var _0x1aa57f = 0;
 
-function autoLogin(_0x3bd3de, _0x5ccbf5) {
+function autoLogin(username, password) {
     var _0x5a69a7;
     clearTimeout(_0x582d99);
-    if (!isLoggedIn) {
-        if ((_0x3bd3de = _0x3bd3de || localStorage.getItem("username"), _0x5ccbf5 || (_0x5a69a7 = localStorage.getItem("drum"), _0x5ccbf5 = (_0x3bd3de && null !== _0x5a69a7 ? localStorage.getItem(md5(_0x5a69a7)) : null) || localStorage.getItem("password")), null !== _0x3bd3de) && null !== _0x5ccbf5 && (login(_0x3bd3de, _0x5ccbf5, 1), isReady()) && !$("#dashPanel").is(":visible") && $("#login").is(":visible")) {
-            $("#loginError p").replaceWith("<p>Attempting autologin...<br>(Press Esc to cancel)</p>");
-            $("#loginError").fadeIn();
-            $("#username").val(_0x3bd3de);
-        }
+    if (isLoggedIn) return;
+    username ||= localStorage.getItem("username");
+    password ||= localStorage.getItem(md5(localStorage.getItem("drum")));
+    if (!username || !password) return;
+    login(username, password, 1);
+    if (isReady() && !$("#dashPanel").is(":visible") && $("#login").is(":visible")) {
+        $("#loginError p").replaceWith("<p>Attempting autologin...<br>(Press Esc to cancel)</p>");
+        $("#loginError").fadeIn();
+        $("#username").val(username);
     }
 }
 
 function _0x522c0e() {
-    _0xea465f = '';
+    username = '';
     moderator_level = _0x6dd07a = _0x107e7f = 0;
     _0x357e04 = true;
     isGoldMember = false;
@@ -10400,9 +10398,7 @@ window.YouTubeSubSkin = function(_0x33913c, _0x5bd538) {
 };
 window.shuffleGameTips = function() {
     var _0x2d31d9 = ["You can type command /spin in the bottom left chat to spin your playercell in game", "You receive free coin rewards for every time you level up", "You can right-click any player in game or in chat for extra options", "You can feed a portal and it will spit out more mass than you fed it. Eat to grow!", "The gold blocks in agma spit out coins to farm when you feed them", "The SuperSonic servers in agma add you 5-20 minions for free when you consume the minion pellet", "In selffeed servers you can grow quickly by holding W to autofeed and Z to autosplit", "You can open your friendlist with the button on the top right corner", "You can drop items from your inventory (bottom of screen) and dragging the item onto the map", "You can purchase items/powerups from the shop. The item will appear in your inventory on the bottom of the screen", "In agma, you can invite friends to party/team by right clicking the player in game and selecting <Invite Player to Party>", "Collect coins in game to purchase powerups, portals, and more in the game shop", "You can submit your own CUSTOM skin in the shop -> skins -> custom skin section", "If you are experiencing lag, try turning off options with * in the game settings (settings are located in the right side of menu)", "Psst, most servers have secret rooms located somewhere in the bottom left corner, past the border. Shh.. keep it a secret", "You can still private message a friend who's online but shown as offline, type /pm <username> message", "You can press M to respawn, or change the keybind in the Settings->Controls (settings are in the right side of menu)", "Don't know how to use some powerups? Watch some Tutorials on the Agma Youtube-Channel!", "You can get tips on how to play agma on the agma discord. Link in the bottom of the main menu", "Gold Membership in agma has a lot of special benefits and rewards, exclusive skins and gold name. Check www.agma.io/member.php", "Did you find the secret room in agma, yet? But did you find the second one? Search for it, or ask players in chat for help!", "Agma is Agma'zing! If you disagree, go eat an agmapple upside down with a carrot on top!", "The max level on agma is 200, but levels are still counted when you surpass 200", "If you experience lag, try turning off skins and wearables in the settings. This will boost your FPS!", "You can enable FPS and PING in the settings, these will help you determine if you have lag", "INVISIBILITY: press i key in game if you are a gold member, and you can turn your cells invisible for 30 seconds", "You can right-click on your cell in the shop to remove skins or wearables from the cell", "You can level up quicker by eating players, mass pellets, viruses and mothercells", "You can use the 360 push powerup, or the freeze ability to prevent players from eating you"];
-    var _0x38c178 = '';
-    var _0x38c178 = _0x2d31d9[Math.floor(Math.random() * _0x2d31d9.length)];
-    $("#game-tip").text(_0x38c178);
+    $("#game-tip").text(_0x2d31d9[Math.floor(Math.random() * _0x2d31d9.length)]);
 };
 window.shuffleGameAds = function() {
     var _0x4b8269 = Math.floor(4 * Math.random()) + 1;
@@ -10625,7 +10621,7 @@ function reloadBackground(_0x16b03a) {
     };
     $("#customBackContainer").css(_0x5b18c3);
     if (undefined !== _0x16b03a && (_0x1ff456.css("background-image", ''), '' != _0x16b03a)) {
-        _0x1ff456.css("background-image", "url(\"" + _0x16b03a + "\")").hide(0).show(0);
+        _0x1ff456.css("background-image", `url("${_0x16b03a}")`).hide(0).show(0);
     }
     _0x1ff456.css({
         opacity: (_0x1cf392 ? Math.max(gameSettings.sCustomBackOpacity, 0.1) : gameSettings.sCustomBackOpacity).toString(),
@@ -10992,8 +10988,8 @@ window.uploadCustomSkin = function(_0x4fd1d3) {
                 document.body.style.cursor = "progress";
                 $("#uploadMaxFileSize").val(1048576);
                 $("#uploadForm").ajaxSubmit(_0x416ef7(_0x4fd1d3, {
-                    username: _0xea465f,
-                    password: _0x170269,
+                    username,
+                    password: loginPassword,
                     skinId: _0x4fd1d3
                 }));
             }
@@ -11031,8 +11027,8 @@ window.dropFileOnSkin = function(_0x13c4f9, _0x4dc317) {
         _0x13c4f9 = _0x13c4f9.dataTransfer.files[0];
         (_0x2f5c3b = new FormData()).append("MAX_FILE_SIZE", 1048576);
         _0x2f5c3b.append("uploadFile", _0x13c4f9);
-        _0x2f5c3b.append("username", _0xea465f);
-        _0x2f5c3b.append("password", _0x170269);
+        _0x2f5c3b.append("username", username);
+        _0x2f5c3b.append("password", loginPassword);
         _0x2f5c3b.append("skinId", _0x4dc317);
         $.ajax(_0x416ef7(_0x4dc317, _0x2f5c3b));
     }
@@ -11218,13 +11214,13 @@ window.checkUserLoggedIn = function() {
     return !!isLoggedIn || (swal("Login first", "Please log in on agma or register a new user account to use this functionality"), false);
 };
 window.coinsXopen = function(_0x34f7cb) {
-    if ('' == _0xea465f) {
+    if ('' == username) {
         return swal("Login first", "Please log in on agma or register a new user account to use this functionality");
     }
     $.ajax({
         type: "GET",
         url: "../xsl/gtk.php",
-        data: "cprd=" + (_0x34f7cb || 1) + "&cpn=" + _0xea465f + "&cpcid=" + randomBytesA,
+        data: "cprd=" + (_0x34f7cb || 1) + "&cpn=" + username + "&cpcid=" + randomBytesA,
         beforeSend: function() {},
         success: function(token) {
             if ("error" != token) {
@@ -11242,7 +11238,7 @@ window.logXOpn = function() {
     $.ajax({
         type: "GET",
         url: "../xsl/logXopen.php",
-        data: "&cpn=" + _0xea465f,
+        data: "&cpn=" + username,
         beforeSend: function() {},
         success: function() {},
         complete: function() {}
@@ -12122,12 +12118,11 @@ $(function() {
     _0x5f313e.addEventListener("click", function(_0x2b2cd4) {
         if (!_0xe579d8(_0x5f313e)) {
             sendSignal(5);
-            _0x170269 = _0x5b6b18 = '';
+            loginPassword = loginUsername = '';
             _0x522c0e();
             clearInterval(_0x53e3b2);
             _0x315275(false);
             localStorage.removeItem("username");
-            localStorage.removeItem("password");
         }
         _0x2b2cd4.stopImmediatePropagation();
     }, true);
@@ -12148,7 +12143,7 @@ $(function() {
                 if (12 < ++_0x1aa57f) {
                     return swal("Sorry", "Too many attempts. Please try again later.", "error");
                 }
-                var _0xd49b2e = isLoggedIn && _0xea465f.trim().toLowerCase() == _0x2aaecd.trim().toLowerCase() ? _0x170269 : '';
+                var _0xd49b2e = isLoggedIn && username.trim().toLowerCase() == _0x2aaecd.trim().toLowerCase() ? loginPassword : '';
                 $("#resetPw").prop("disabled", true).html('Send Reset Email<i class="fa fa-spin" style="animation-duration:1s; position:absolute; margin:3px 20px -3px; float:right; opacity:0.7;"><img src="img/loading3.png" style="width:20px;"></i>').css("opacity", "0.7");
                 $.ajax({
                     type: "GET",
@@ -12267,9 +12262,9 @@ $(function() {
     var _0x2a3d82 = '<tbody id="danceEmojisBox" style="display:none">';
     for (const row of _0x9a0ff1) {
         _0x2a3d82 += "<tr>";
-        for (const { c: _0x2b919c, l: _0xef3925 } of row) {
-            const level = playerDances[_0x2b919c] || 0;
-            _0x2a3d82 += "<td data-dance-cmd='" + _0x2b919c + "' data-dance-req='" + level + "' onclick=\"plDA('" + _0x2b919c + "');\" title='/" + _0x2b919c + "'><div style=\"padding:4px 6px;background:#243041;border:1px solid #3d4f66;border-radius:4px;color:#c9ddff;font-size:11px;text-align:center;\">" + (0 < level ? _0xef3925 + "<br><span style='font-size:10px;color:#aeb8c7'>Lvl " + level + "</span>" : _0xef3925) + "</div></td>";
+        for (const { c: command, l: name } of row) {
+            const level = playerDances[command] || 0;
+            _0x2a3d82 += `<td data-dance-cmd="${command}" data-dance-req="${level}" onclick="plDA('${command}');" title="/${command}"><div style="padding:4px 6px;background:#243041;border:1px solid #3d4f66;border-radius:4px;color:#c9ddff;font-size:11px;text-align:center;">${0 < level ? name + '<br><span style="font-size:10px;color:#aeb8c7">Lvl ' + level + "</span>" : name}</div></td>`;
         }
         _0x2a3d82 += "</tr>";
     }
@@ -12287,12 +12282,12 @@ $(function() {
     }
     $("#inventory").find(".inventory-box").tooltip({ delay: { show: 500, hide: 0 } });
     if (1 < _0x255800.length) {
-        var _0x4edb44 = "<div id=\"featuredBtnPrev\" class=\"featured-btn\" onclick=\"prevVideo();\">&lt;</div>";
-        for (var _0x1814f7 = 0; _0x1814f7 < _0x255800.length; _0x1814f7++) {
-            _0x4edb44 += "<div id=\"featuredBtn" + _0x1814f7 + "\" class=\"featured-btn\" onclick=\"setVideo(" + _0x1814f7 + ");\">" + (_0x1814f7 + 1) + "</div>";
+        let content = '<div id="featuredBtnPrev" class="featured-btn" onclick="prevVideo();">&lt;</div>';
+        for (let i = 0; i < _0x255800.length; i++) {
+            content += `<div id="featuredBtn${i}" class="featured-btn" onclick="setVideo(${i});">${i + 1}</div>`;
         }
-        _0x4edb44 += "<div id=\"featuredBtnNext\" class=\"featured-btn\" onclick=\"nextVideo();\">&gt;</div>";
-        $("#featuredButtons").html(_0x4edb44);
+        content += '<div id="featuredBtnNext" class="featured-btn" onclick="nextVideo();">&gt;</div>';
+        $("#featuredButtons").html(content);
     }
     --_0xa19eb5;
     _0xaee6f6 = [ 126, 57, 139, 92, 346, 36 ];
