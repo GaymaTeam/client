@@ -1541,7 +1541,7 @@ function _0xe6d81(_0x3d27c7) {
     if (_0x2fd022 && _0x2fd022.length) {
         _0x50d962 = _0x2fd022[0];
     }
-    var _0x4e527b = {
+    _0x19fdd4 = {
         contextThievingInfo: 0,
         contextStealMass: 2,
         contextStealCoins: 3,
@@ -1549,7 +1549,6 @@ function _0xe6d81(_0x3d27c7) {
         contextStealPowerups: 5,
         contextStealMinions: 6
     };
-    _0x19fdd4 = _0x4e527b;
     _0x2fd022 = `<div style="padding:5px;font-weight:bold;font-size:15px;"><li class="contextmenu-item"><p style="color:#ffc601;opacity:1;text-shadow:0px 0px 3px rgb(66, 133, 244);font-size:15px;"><img src="img/icons/thief.png"  style="width:30px;vertical-align:middle;margin-right:10px;">Thieving Level: ${_0x3d27c7.thievingLevel}/99</p></li><li class="contextmenu-item"><div class="xp-bar-thieving-container" style="width:100%;border-radius:5px;margin:5px 0;background:linear-gradient(to bottom, #121212 50%, #000000 50%);border:1px #4b15b8 solid;box-shadow:0px 0px 20px -2px #315ebf;"><div class="xp-bar-thieving" style="height:10px;background-color:#6f3eff;border-radius:5px;width:${_0x3d27c7.thievingXp / _0x3d27c7.thievingXpForNextLevel * 100}%;text-align:center;border:1px #414d63 solid;background:linear-gradient(to bottom, #6f3eff 50%, #5e3eff 50%);font-weight:bold;color:#e2ff72;box-shadow:0px 0px 20px -2px #315ebf;text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;">${(_0x3d27c7.thievingXp / _0x3d27c7.thievingXpForNextLevel * 100).toFixed(1)}%</div></div></li><hr><li id="contextThievingInfo" class="contextmenu-item enabled"><img src="img/icons/info.png" style="width:30px;vertical-align:middle;margin-right:10px;">Information</li><hr>`;
     const stealCooldowns = _0x548e1b();
     const item = (levelRequired, name, image) => `<li id="contextSteal${name}" class="contextmenu-item ${levelRequired <= _0x51e494.thievingLevel ? 'enabled' : 'disabled'}"><p style="margin:0;font-size:15px;"><img src="img/icons/steal_${image}.png" style="width:30px;vertical-align:middle;margin-right:10px;">Steal ${name}${levelRequired > _0x51e494.thievingLevel ? ` (lvl ${levelRequired} required)` : ''}${stealCooldowns[name.toLowerCase()] || ''}</p></li><hr>`;
@@ -6657,14 +6656,14 @@ function wsOnMessage(_0x2ba470) {
             break;
         case 100:
             let friendListChanged;
-            var _0x5e7de3 = [];
+            var newFriendList = [];
             var _0x4ccd03 = 0;
             var _0x3f3103 = 0;
             var _0x87b38a = 0;
             var _0x435e7a = pkt.getUint16();
             for (var i = 0; i < _0x435e7a; ++i) {
                 flags = pkt.getUint8();
-                _0x5e7de3.push({
+                newFriendList.push({
                     name: pkt.getString(),
                     accepted: !!(1 & flags),
                     isRequester: !!(2 & flags),
@@ -6672,7 +6671,7 @@ function wsOnMessage(_0x2ba470) {
                     goldMember: !!(16 & flags),
                     serverName: 4 & flags ? pkt.getString() : ''
                 });
-                if ((_0x1740e2 = _0x5e7de3[i]).accepted || !_0x1740e2.isRequester) {
+                if ((_0x1740e2 = newFriendList[i]).accepted || !_0x1740e2.isRequester) {
                     if (_0x1740e2.loginStatus) {
                         _0x4ccd03++;
                     }
@@ -6682,10 +6681,10 @@ function wsOnMessage(_0x2ba470) {
                 }
             }
             _0x21e585 = Date.now();
-            if (!(friendListChanged = _0x5e7de3.length != _0x468d84.length || _0x5b3d82 != isLoggedIn || username.toLowerCase() != _0x3ebb17.toLowerCase())) {
-                for (i = 0; i < _0x468d84.length; ++i) {
-                    var _0x868215 = _0x468d84[i];
-                    var _0x383d32 = _0x5e7de3[i];
+            if (!(friendListChanged = newFriendList.length != friendList.length || _0x5b3d82 != isLoggedIn || username.toLowerCase() != _0x3ebb17.toLowerCase())) {
+                for (i = 0; i < friendList.length; ++i) {
+                    var _0x868215 = friendList[i];
+                    var _0x383d32 = newFriendList[i];
                     if (_0x868215.name != _0x383d32.name || _0x868215.accepted != _0x383d32.accepted || _0x868215.isRequester != _0x383d32.isRequester || _0x868215.loginStatus != _0x383d32.loginStatus || _0x868215.goldMember != _0x383d32.goldMember || _0x868215.serverName != _0x383d32.serverName) {
                         friendListChanged = true;
                         break;
@@ -6693,13 +6692,13 @@ function wsOnMessage(_0x2ba470) {
                 }
             }
             if (friendListChanged) {
-                _0x468d84 = _0x5e7de3;
+                friendList = newFriendList;
                 _0x5b3d82 = isLoggedIn;
                 _0x3ebb17 = username;
                 _0x3e53e0 = _0x4ccd03;
                 _0x6c92d3 = _0x3f3103;
                 _0xd85888 = _0x87b38a;
-                _0x1afbd7();
+                updateFriendListPanel();
             }
             break;
         case 101:
@@ -7168,36 +7167,49 @@ function _0x40eece(_0x16a881) {
     }
 }
 
-function _0x1afbd7() {
+function updateFriendListPanel() {
     var _0x2903e8 = $($("#friendDialog li.active a").attr("href"));
     var _0x90c63c = 0 < _0x2903e8.length ? _0x2903e8[0].id : '';
-
-    var _0x244e69 = ++_0x2530ff;
-    $.post('friendlist.php', {
-        data: JSON.stringify({
-            friendlist: _0x468d84,
-            activeTab: $("#requestList").hasClass('active') ? 1 : 0,
-            loggedIn: _0x5b3d82
-        })
-    }, function(res) {
-        if (_0x598dfa < _0x244e69) {
-            const _0x54d5a0 = _0x90c63c ? $('#' + _0x90c63c).scrollTop() : 0;
-            document.getElementById("phpFriendlist").innerHTML = res;
-            $('#friendsLoggedInAmt').text(_0x3e53e0);
-            $("#friendsTotalAmt").text(' / ' + _0x6c92d3);
-            $('#friendsRequestsAmt').text(0 < _0xd85888 ? _0xd85888 : '');
-            const href = $($("#friendDialog li.active a").attr('href'));
-            if (href && !href.hasClass("active")) {
-                $('#friendDialog div.friend-list').removeClass('active');
-                href.addClass('active');
-            }
-            if (_0x90c63c) {
-                $('#' + _0x90c63c).scrollTop(_0x54d5a0);
-            }
-            _0x598dfa = _0x244e69;
-        }
-    }, 'html');
-    if (_0x468d84.some(friend => !friend.accepted && friend.isRequester)) {
+    const activeTab = $("#requestList").hasClass('active') ? 1 : 0;
+    const _0x54d5a0 = _0x90c63c ? $('#' + _0x90c63c).scrollTop() : 0;
+    const acceptedAndPending = [], requests = [];
+    for (const f of friendList)
+        (f.accepted || !f.isRequester ? acceptedAndPending : requests).push(f);
+    document.getElementById("phpFriendlist").innerHTML =
+`<div id="friendList" class="friend-list ${activeTab === 0 ? 'active' : ''}">${acceptedAndPending.map(f => `
+    <div class="friend">${f.accepted ?`
+        <span class="state${f.loginStatus ? ' online' : ''}" title="${f.loginStatus ? 'Online' : 'Offline'}"><i class="fa fa-circle"></i></span>
+        <span class="name${f.loginStatus ? ' online' : ''}${f.goldMember ? ' goldText' : ''}" title="Click here to send your friend a private message via chat. Look in chatbox!" onclick="insertPMText('${f.name}');">${f.name}</span>
+        <span class="server">${f.serverName}</span>` : `
+        <span class="name${f.goldMember ? ' goldText' : ''}">${f.name}</span>
+        <span class="info">(Pending acceptance)</span>`}
+        <button class="btn-friends remove" onclick="friendRemove('${f.name}', this); return false;">Remove</button>
+    </div>`).join('')}
+</div>
+<div id="requestList" class="friend-list${activeTab === 1 ? 'active' : ''}">${!requests.length ? '' : `
+    <div style="min-height:30px;">
+        <button id="friendAcceptAll" class="btn-friends acceptall" onclick="friendAcceptAll(); return false;">Accept All</button>
+        <p id="friendRequestsInfo" title="Unaccepted friend requests will be removed after 30 days"><i class="fa fa-info-circle"></i></p>
+    </div>
+`}${requests.map(f => `
+    <div class="friend">
+        <span class="name${f.goldMember ? ' goldText' : ''}">${f.name}</span>
+        <button class="btn-friends accept" onclick="friendAccept('${f.name}', this); return false;">Accept</button>
+        <button class="btn-friends remove" onclick="friendRemove('${f.name}', this); return false;">Remove</button>
+    </div>`).join('')}
+</div>`;
+    $('#friendsLoggedInAmt').text(_0x3e53e0);
+    $("#friendsTotalAmt").text(' / ' + _0x6c92d3);
+    $('#friendsRequestsAmt').text(0 < _0xd85888 ? _0xd85888 : '');
+    const href = $($("#friendDialog li.active a").attr('href'));
+    if (href && !href.hasClass("active")) {
+        $('#friendDialog div.friend-list').removeClass('active');
+        href.addClass('active');
+    }
+    if (_0x90c63c) {
+        $('#' + _0x90c63c).scrollTop(_0x54d5a0);
+    }
+    if (friendList.some(friend => !friend.accepted && friend.isRequester)) {
         $("#friendRequestsBell").addClass("red");
     } else {
         $("#friendRequestsBell").removeClass("red");
@@ -7240,11 +7252,11 @@ function _0xbcbc52() {
 }
 
 function _0x2f6a16() {
-    if (0 != _0x468d84.length || _0x5b3d82 || '' != _0x3ebb17) {
-        _0x5b3d82 = !(_0x468d84 = []);
+    if (0 != friendList.length || _0x5b3d82 || '' != _0x3ebb17) {
+        _0x5b3d82 = !(friendList = []);
         _0x3ebb17 = '';
         _0xd85888 = _0x6c92d3 = _0x3e53e0 = 0;
-        _0x1afbd7();
+        updateFriendListPanel();
     } else {
         $("#friendDialogMessage").text("Login to see your friendlist");
     }
@@ -9442,7 +9454,7 @@ var _0x2f707e = {};
 var _0x538120 = {};
 var _0xab54f2 = null;
 var _0x19fdd4 = {};
-var _0x468d84 = [];
+var friendList = [];
 var _0x5b3d82 = false;
 var _0x2de48c = 0;
 var _0x517404 = 0;
@@ -9471,10 +9483,8 @@ var wearables = [];
 var _0x1518ea = true;
 var _0x3730e0 = null;
 var _0x5cff0f = '';
-var _0x2530ff = 0;
 var _0x36e61c = 0;
 var _0xcda4aa = 0;
-var _0x598dfa = 0;
 var _0x35e5f6 = 0;
 var _0x2ad6ee = 0;
 var _0x4243db = false;
