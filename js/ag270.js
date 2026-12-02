@@ -7172,11 +7172,11 @@ function updateFriendListPanel() {
     var _0x90c63c = 0 < _0x2903e8.length ? _0x2903e8[0].id : '';
     const activeTab = $("#requestList").hasClass('active') ? 1 : 0;
     const _0x54d5a0 = _0x90c63c ? $('#' + _0x90c63c).scrollTop() : 0;
-    const acceptedAndPending = [], requests = [];
+    const acceptedOnline = [], acceptedAndPending = [], requests = [];
     for (const f of friendList)
-        (f.accepted || !f.isRequester ? acceptedAndPending : requests).push(f);
+        (f.loginStatus ? acceptedOnline : f.accepted || !f.isRequester ? acceptedAndPending : requests).push(f);
     document.getElementById("phpFriendlist").innerHTML =
-`<div id="friendList" class="friend-list ${activeTab === 0 ? 'active' : ''}">${acceptedAndPending.map(f => `
+`<div id="friendList" class="friend-list ${activeTab === 0 ? 'active' : ''}">${acceptedOnline.concat(acceptedAndPending).map(f => `
     <div class="friend">${f.accepted ?`
         <span class="state${f.loginStatus ? ' online' : ''}" title="${f.loginStatus ? 'Online' : 'Offline'}"><i class="fa fa-circle"></i></span>
         <span class="name${f.loginStatus ? ' online' : ''}${f.goldMember ? ' goldText' : ''}" title="Click here to send your friend a private message via chat. Look in chatbox!" onclick="insertPMText('${f.name}');">${f.name}</span>
