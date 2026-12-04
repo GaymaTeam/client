@@ -777,43 +777,15 @@ window.onload = function() {
         }
     };
     _0x492d1e.addEventListener("wheel", _0x3359de, false);
-    var _0x3b6c7d = false;
-    var _0x15ba70 = false;
-    var _0x24ef11 = false;
-    var _0xad8aa9 = false;
-    var _0x38584f = false;
-    var _0x2bf6bb = false;
-    var _0x13ad94 = false;
-    var _0x5a26dc = false;
-    var _0x4ae953 = false;
-    var _0x23f8db = false;
-    var _0x16195f = false;
-    var _0x1f5d9c = false;
-    var _0x4ad9fe = false;
-    var _0x1c4ea8 = false;
-    var _0x1f7f29 = false;
-    var _0x12210f = 0;
-    var _0x2a2619 = 0;
-    var _0x3d1664 = 0;
-    var _0x5717ed = 0;
-    var _0x1374cb = 0;
-    var _0x40d597 = 0;
-    var _0x449184 = 0;
-    var _0x4a16be = 0;
-    var _0x575e12 = 0;
-    var _0x451003 = 0;
-    var _0x27d666 = 0;
-    var _0x10d51e = 0;
-    var _0x415203 = 0;
-    var _0x4d3e60 = 0;
-    var _0x440cd8 = 0;
+    var hotkeyPressed = {};
+    var hotkeyRepeat = {};
     var _0x36acf7 = 0;
     multiEjectCellsAmountChosen = 5;
     multiEjectCells = 1;
     multiEjectServerChanged = false;
     window.onresize = _0x51c554;
     window.addEventListener("mousedown", function(_0x38b092) {
-        if (!(!selectedHotkey || $(_0x38b092.target).hasClass("hotkey-input") && $(_0x38b092.target).hasClass("selected"))) {
+        if (selectedHotkey && (!$(_0x38b092.target).hasClass("hotkey-input") || !$(_0x38b092.target).hasClass("selected"))) {
             unselectHotkeyChange();
         }
     }, true);
@@ -824,7 +796,7 @@ window.onload = function() {
         _0x36acf7 = _0x5f057a.keyCode;
         if (selectedHotkey) {
             _0xd60e14 = _0x5f057a;
-            if (!(!selectedHotkey || inOverlay && $("#settingPage2").is(":visible"))) {
+            if (selectedHotkey && (!inOverlay || !$("#settingPage2").is(":visible"))) {
                 unselectHotkeyChange();
             }
             if (selectedHotkey) {
@@ -845,100 +817,74 @@ window.onload = function() {
             _0x5f057a.stopImmediatePropagation();
         }
     }, true);
-    window.onkeydown = function(_0x244728) {
+    window.onkeydown = function(event) {
         if (!_0xbbfdd2 && !_0x4a595d) {
             var _0x5ad31e;
             var _0xb8b260 = Date.now();
-            if (!inOverlay) {
-                if (_0x244728.keyCode == hotkeys.Space.c && !_0x3b6c7d && _0x12210f <= _0xb8b260 - 50) {
-                    _0x12210f = _0xb8b260;
+            if (!inOverlay && (!hotkeyPressed[event.keyCode] || _0x47ccce && (event.keyCode == hotkeys.W.c || event.keyCode == hotkeys.V.c)) && ((hotkeyRepeat[event.keyCode] || 0) <= _0xb8b260 - 50 || event.keyCode == hotkeys.C.c)) {
+                hotkeyPressed[event.keyCode] = true;
+                hotkeyRepeat[event.keyCode] = _0xb8b260;
+                if (event.keyCode == hotkeys.Space.c) {
                     _0x3d0428(1);
-                    _0x3b6c7d = true;
                 }
-                if (_0x244728.keyCode == hotkeys.W.c && (_0x47ccce || !_0x15ba70) && _0x2a2619 <= _0xb8b260 - 50) {
-                    if (1 != multiEjectCells && (multiEjectCells = 1, isReady())) {
-                        new PacketWriter(2).setUint8(180).setUint8(multiEjectCells).send();
+                if (event.keyCode == hotkeys.W.c || event.keyCode == hotkeys.V.c) {
+                    if (event.keyCode == hotkeys.W.c) {
+                        if (1 != multiEjectCells) {
+                            multiEjectCells = 1;
+                            if (isReady()) new PacketWriter(2).setUint8(180).setUint8(multiEjectCells).send();
+                        }
+                    } else {
+                        if (multiEjectCells != multiEjectCellsAmountChosen || multiEjectServerChanged) {
+                            multiEjectServerChanged = false;
+                            multiEjectCells = multiEjectCellsAmountChosen;
+                            if (isReady()) new PacketWriter(2).setUint8(180).setUint8(multiEjectCells).send();
+                        }
                     }
-                    _0x2a2619 = _0xb8b260;
-                    if (1 == _0x47ccce && hotkeys.W.c != hotkeys.W360.c) {
+                    if (1 == _0x47ccce && event.keyCode != hotkeys.W360.c) {
                         _0x465950(1, true);
                     }
                     _0x580067();
                     sendSignal(21);
-                    _0x15ba70 = true;
                 }
-                if (_0x244728.keyCode == hotkeys.V.c && (_0x47ccce || !_0x15ba70) && _0x2a2619 <= _0xb8b260 - 50) {
-                    if ((multiEjectCells != multiEjectCellsAmountChosen || multiEjectServerChanged) && (multiEjectServerChanged = false, multiEjectCells = multiEjectCellsAmountChosen, isReady())) {
-                        new PacketWriter(2).setUint8(180).setUint8(multiEjectCells).send();
-                    }
-                    _0x2a2619 = _0xb8b260;
-                    if (1 == _0x47ccce && hotkeys.V.c != hotkeys.W360.c) {
-                        _0x465950(1, true);
-                    }
-                    _0x580067();
-                    sendSignal(21);
-                    _0x15ba70 = true;
-                }
-                if (_0x244728.keyCode == hotkeys.Z.c && !_0x24ef11 && _0x3d1664 <= _0xb8b260 - 50) {
-                    _0x3d1664 = _0xb8b260;
+                if (event.keyCode == hotkeys.Z.c) {
                     _0x580067();
                     sendSignal(37);
-                    _0x24ef11 = true;
                 }
-                if (_0x244728.keyCode == hotkeys.F.c && !_0xad8aa9 && _0x5717ed <= _0xb8b260 - 50) {
-                    _0x5717ed = _0xb8b260;
+                if (event.keyCode == hotkeys.F.c) {
                     sendSignal(35);
-                    _0xad8aa9 = true;
                 }
-                if (_0x244728.keyCode == hotkeys.Q.c && !_0x38584f && _0x1374cb <= _0xb8b260 - 50) {
-                    _0x1374cb = _0xb8b260;
+                if (event.keyCode == hotkeys.Q.c) {
                     sendSignal(18);
-                    _0x38584f = true;
                 }
-                if (_0x244728.keyCode == hotkeys.E.c && !_0x2bf6bb && _0x40d597 <= _0xb8b260 - 50) {
-                    _0x40d597 = _0xb8b260;
+                if (event.keyCode == hotkeys.E.c) {
                     sendSignal(30);
-                    _0x2bf6bb = true;
                 }
-                if (_0x244728.keyCode == hotkeys.S.c && !_0x13ad94 && _0x449184 <= _0xb8b260 - 50) {
-                    _0x449184 = _0xb8b260;
+                if (event.keyCode == hotkeys.S.c) {
                     sendSignal(31);
-                    _0x13ad94 = true;
                 }
-                if (_0x244728.keyCode == hotkeys.A.c && !_0x5a26dc && _0x4a16be <= _0xb8b260 - 50) {
-                    _0x4a16be = _0xb8b260;
+                if (event.keyCode == hotkeys.A.c) {
                     _0x580067();
                     sendSignal(32);
-                    _0x5a26dc = true;
                 }
-                if (_0x244728.keyCode == hotkeys.X.c && !_0x4ae953 && _0x575e12 <= _0xb8b260 - 50) {
-                    _0x575e12 = _0xb8b260;
+                if (event.keyCode == hotkeys.X.c) {
                     _0x580067();
                     sendSignal(39);
-                    _0x4ae953 = true;
                 }
-                if (_0x244728.keyCode == hotkeys.I.c && !_0x23f8db && _0x451003 <= _0xb8b260 - 50) {
-                    _0x451003 = _0xb8b260;
+                if (event.keyCode == hotkeys.I.c) {
                     sendSignal(28);
-                    _0x23f8db = true;
                 }
-                if (!(_0x244728.keyCode != hotkeys.C.c || isMouseFixed)) {
+                if (event.keyCode == hotkeys.C.c && !isMouseFixed) {
                     mouseFixedX = _0x28fccb;
                     mouseFixedY = _0x4bd57d;
                     isMouseFixed = true;
                 }
-                if (_0x244728.keyCode == hotkeys.D.c && !_0x16195f && _0x27d666 <= _0xb8b260 - 50) {
-                    _0x27d666 = _0xb8b260;
+                if (event.keyCode == hotkeys.D.c) {
                     _0x3d0428(2);
-                    _0x16195f = true;
                 }
-                if (_0x244728.keyCode == hotkeys.T.c && !_0x1f5d9c && _0x10d51e <= _0xb8b260 - 50) {
-                    _0x10d51e = _0xb8b260;
+                if (event.keyCode == hotkeys.T.c) {
                     _0x3d0428(3);
-                    _0x1f5d9c = true;
                 }
-                if (_0x244728.keyCode == hotkeys.W360.c && !_0x1c4ea8 && _0x4d3e60 <= _0xb8b260 - 50 && !_0x15ba70 && hotkeys.W.c != hotkeys.W360.c) {
-                    _0x4d3e60 = _0xb8b260;
+                if (event.keyCode == hotkeys.W360.c && hotkeys.W.c != hotkeys.W360.c) {
                     if (1 != _0x47ccce) {
                         _0x465950(1, true);
                     }
@@ -947,10 +893,8 @@ window.onload = function() {
                         sendSignal(21);
                         sendSignal(36);
                     }
-                    _0x1c4ea8 = true;
                 }
-                if (_0x244728.keyCode == hotkeys.DW.c && !_0x1f7f29 && _0x440cd8 <= _0xb8b260 - 50) {
-                    _0x440cd8 = _0xb8b260;
+                if (event.keyCode == hotkeys.DW.c) {
                     if (ddEnabled && bDropActive) {
                         _0x492dec();
                     } else {
@@ -964,22 +908,13 @@ window.onload = function() {
                         bDropActive = true;
                         $("#invWall").addClass("active");
                     }
-                    _0x1f7f29 = true;
                 }
-                if (arrayOfKeyCodes.includes(_0x244728.keyCode)) {
-                    for (const i in hotkeys)
-                        if (_0x244728.keyCode == hotkeys[i].c && -1 < arrayOfKeyCodes.indexOf(hotkeys[i].c)) {
-                            arrayOfKeyCodes.splice(arrayOfKeyCodes.indexOf(hotkeys[i].c), 1);
-                        }
+                if (event.keyCode == hotkeys.M.c && (!inOverlay || ("INPUT" != event.target.tagName || "checkbox" == event.target.type) && "TEXTAREA" != event.target.tagName && "SELECT" != event.target.tagName && 0 == $("div.modal.in:visible").length)) {
+                    rspwn(document.getElementById("nick").value);
                 }
-            }
-            if (_0x244728.keyCode == hotkeys.M.c && !_0x4ad9fe && _0x415203 <= _0xb8b260 - 50 && (!inOverlay || ("INPUT" != _0x244728.target.tagName || "checkbox" == _0x244728.target.type) && "TEXTAREA" != _0x244728.target.tagName && "SELECT" != _0x244728.target.tagName && 0 == $("div.modal.in:visible").length)) {
-                _0x415203 = _0xb8b260;
-                rspwn(document.getElementById("nick").value);
-                _0x4ad9fe = true;
             }
         }
-        switch (_0x244728.keyCode) {
+        switch (event.keyCode) {
             case 27:
                 var _0x4f6092 = $("div.modal.in:visible");
                 if (0 == _0x4f6092.length) {
@@ -1000,7 +935,7 @@ window.onload = function() {
                     _0x4f6092.last().modal("hide");
                 }
                 if (_0x2e06e0 || isFirefox) {
-                    _0x244728.preventDefault();
+                    event.preventDefault();
                 }
                 break;
             case 13:
@@ -1043,42 +978,23 @@ window.onload = function() {
         }
         _0x36acf7 = 0;
     };
-    window.onkeyup = function(_0xe5126b) {
-        if (_0xe5126b.keyCode == hotkeys.Space.c) _0x3b6c7d = false;
-        if (_0xe5126b.keyCode == hotkeys.W.c && _0x15ba70) {
-            sendSignal(36);
-            _0x15ba70 = false;
+    window.onkeyup = function(event) {
+        if (!hotkeyPressed[event.keyCode]) return;
+        hotkeyPressed[event.keyCode] = false;
+        if (event.keyCode == hotkeys.W.c) sendSignal(36);
+        if (event.keyCode == hotkeys.V.c) sendSignal(36);
+        if (event.keyCode == hotkeys.Z.c) sendSignal(38);
+        if (event.keyCode == hotkeys.X.c) sendSignal(40);
+        if (event.keyCode == hotkeys.C.c && isMouseFixed) {
+            isMouseFixed = false;
+            _0x580067(true);
         }
-        if (_0xe5126b.keyCode == hotkeys.V.c && _0x15ba70) {
-            sendSignal(36);
-            _0x15ba70 = false;
-        }
-        if (_0xe5126b.keyCode == hotkeys.Z.c && _0x24ef11) {
-            sendSignal(38);
-            _0x24ef11 = false;
-        }
-        if (_0xe5126b.keyCode == hotkeys.F.c) _0xad8aa9 = false;
-        if (_0xe5126b.keyCode == hotkeys.Q.c) _0x38584f = false;
-        if (_0xe5126b.keyCode == hotkeys.E.c) _0x2bf6bb = false;
-        if (_0xe5126b.keyCode == hotkeys.S.c) _0x13ad94 = false;
-        if (_0xe5126b.keyCode == hotkeys.A.c) _0x5a26dc = false;
-        if (_0xe5126b.keyCode == hotkeys.X.c && _0x4ae953) {
-            sendSignal(40);
-            _0x4ae953 = false;
-        }
-        if (_0xe5126b.keyCode == hotkeys.I.c) _0x23f8db = false;
-        if (_0xe5126b.keyCode == hotkeys.C.c && isMouseFixed) _0x580067(!(isMouseFixed = false));
-        if (_0xe5126b.keyCode == hotkeys.D.c) _0x16195f = false;
-        if (_0xe5126b.keyCode == hotkeys.T.c) _0x1f5d9c = false;
-        if (_0xe5126b.keyCode == hotkeys.M.c) _0x4ad9fe = false;
-        if (_0xe5126b.keyCode == hotkeys.W360.c) _0x1c4ea8 = false;
-        if (_0xe5126b.keyCode == hotkeys.DW.c) _0x1f7f29 = false;
     };
     window.onblur = function() {
-        if (_0x15ba70) sendSignal(36);
-        if (_0x24ef11) sendSignal(38);
-        if (_0x4ae953) sendSignal(40);
-        _0x3b6c7d = _0x15ba70 = _0x24ef11 = _0xad8aa9 = _0x38584f = _0x2bf6bb = _0x13ad94 = _0x5a26dc = _0x4ae953 = _0x23f8db = isMouseFixed = _0x16195f = _0x1f5d9c = _0x4ad9fe = _0x1c4ea8 = _0x1f7f29 = false;
+        if (hotkeyPressed.W) sendSignal(36);
+        if (hotkeyPressed.Z) sendSignal(38);
+        if (hotkeyPressed.X) sendSignal(40);
+        hotkeyPressed = {};
     };
     window.requestAnimationFrame(_0x3a188d);
     setInterval(_0x580067, 50);
@@ -3521,7 +3437,6 @@ mapCenterSet = false;
 isSpectating = false;
 _0x1e9905 = '';
 challengeImageId = _0x38a139 = _0x1d4fed = _0x54207c = _0x20546f = 0;
-arrayOfKeyCodes = [48, 49, 50, 51, 52, 53, 54, 55, 56, 57];
 drawHalfFood = false;
 timerInfectionModal = 0;
 if (window.localStorage.getItem("crcx2") && 5 < window.localStorage.getItem("crcx2").length)
