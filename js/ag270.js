@@ -308,6 +308,12 @@ window.onload = function() {
     xpReward.style = 'position:absolute;display:none;padding:5px 10px;background-color:#2faf00d9;color:#fff;border-radius:5px;z-index:9999;opacity:0;font-size:16px;transform-origin:center center;text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;top:183px;left:147px;';
     xpReward.id = 'xpReward';
 
+    const outerDash = document.querySelector('.outerDashboard > .row-shadow');
+    outerDash.style = 'flex-wrap:nowrap';
+    outerDash.firstElementChild.style = 'width:-webkit-fill-available';
+    outerDash.lastElementChild.style = '';
+    document.querySelector('.username').style = 'overflow:clip';
+
     windowIsLoaded = true;
     _0x4eac2b.focus();
     (function _0x353b54(_0x56e762) {
@@ -5896,7 +5902,7 @@ function wsOnMessage(_0x2ba470) {
             const skindId = pkt.getUint16();
             swal({
                 title: `<img src="${skindId ? `skins/${skindId}_lo.png?u=${_0x48a780[skindId] || 0}` : "img/userprofile.png"}" width="64" height="64" style="border-radius:50%;"><br><br><span style="${youtuber ? "color:#f22;" : nicknameColorIndex ? "color:" + nicknameColors[nicknameColorIndex] : ''}">${username}</span><span style="display:block; margin:-10px 0px 15px; font-size:12px; line-height:normal;">${profileHidden ? '<br><span style="padding:2px 5px; font-size:10px; background:#999; color:#000; border-radius:10px;">Hidden</span><br>' : ''}${authority ? '<br><span style="color:#f9f;">&#9734;&#9734; Staff &#9734;&#9734;</span>' : ''}${youtuber ? '<br><span style="color:#f22;">&#9734;&#9734; YouTuber &#9734;&#9734;</span>' : ''}${goldMember ? '<br><span style="color:#ffa;">&#9734;&#9734; Gold Member &#9734;&#9734;</span>' : ''}${donatorIcon ? `<br><span style="color:#4f4;">&#9734;&#9734; <img src="img/navpage/${donatorIcon}_donator_ico.png" width="16" height="16"> Donator &#9734;&#9734;</span>` : ''}</span>`,
-                text: `<span style="color:#ffa;"><br>Level: ${level}<br>Rank: ${50000 < rank ? ">50000" : rank}<br><br></span>`,
+                text: `<span style="color:#ffa;"><br>Level: ${level}<br>Rank: ${rank}<br><br></span>`,
                 type: '',
                 customClass: goldMember ? "swal-title-gold" : "swal-title-white",
                 html: true
@@ -6376,9 +6382,6 @@ function wsOnMessage(_0x2ba470) {
                 _0x57f39f = true;
             }
             _0x9db55f(_0x950276);
-            if (50000 < _0x2e4161) {
-                _0x2e4161 = ">50000";
-            }
             _0x2581c0 = _0x49adef;
             _0x2581c0 = Number(_0x2581c0);
             _0x536dbe = Math.floor(_0x2581c0 / 3600);
