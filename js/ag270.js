@@ -7721,7 +7721,7 @@ function _0x483791(coins) {
 
 function _0x2bb62d(level, xp) {
     var _0x1d75bb;
-    if (accountRessources.level != level || accountRessources.xp != xp) {
+    if (accountRessources.level != level || accountRessources.exp != xp) {
         _0x1d75bb = level <= 0 ? 0 : Math.min(100 * xp / (1000 * level), 100);
         $(".progress-bar").css("width", _0x1d75bb.toString() + "%");
         $(".exp-bar").text(~~_0x1d75bb + "%");
