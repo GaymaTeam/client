@@ -7500,9 +7500,14 @@ function _0x568cd2() {
             version: 9
         })
     }, function(_0x42c4b7) {
-        if (_0x2ad6ee < _0x1ac90e && (document.getElementById("phpWearables").innerHTML = _0x42c4b7, resetMasterTooltips("#phpWearables"), _0x2ad6ee = _0x1ac90e, _0x3730e0)) {
-            _0x3730e0();
-            _0x3730e0 = null;
+        if (_0x2ad6ee < _0x1ac90e) {
+            document.getElementById("phpWearables").innerHTML = _0x42c4b7;
+            resetMasterTooltips("#phpWearables");
+            _0x2ad6ee = _0x1ac90e;
+            if (_0x3730e0) {
+                _0x3730e0();
+                _0x3730e0 = null;
+            }
         }
     }, "html");
 }
