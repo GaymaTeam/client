@@ -10206,45 +10206,39 @@ function _0x53846a() {
     }
 }
 
-function _0x571cb3(_0x98f7b1, _0x225e18, _0x5abe84, _0x14af91) {
-    var _0x6eb05c;
-    $("#loginError").fadeOut("slow", function() {});
-    if (_0x225e18 != _0x5abe84) {
+function register(username, password, confirmPassword, email) {
+    $("#loginError").fadeOut("slow", () => {});
+    if (password != confirmPassword) {
         $("#loginError p").replaceWith("<p>Password retype incorrect <br> Passwords must be the same.</p>");
         $("#loginError").fadeIn();
-    } else if (0 == _0x98f7b1.length) {
+    } else if (0 == username.length) {
         $("#loginError p").replaceWith("<p>Please enter a username</p>");
         $("#loginError").fadeIn();
-    } else if (0 == _0x14af91.length) {
+    } else if (0 == email.length) {
         $("#loginError p").replaceWith("<p>Please enter an email</p>");
         $("#loginError").fadeIn();
-    } else if (_0x225e18.length < 6) {
+    } else if (password.length < 6) {
         $("#loginError p").replaceWith("<p>Please type a password of at least 6 characters</p>");
         $("#loginError").fadeIn();
-    } else if (25 < _0x225e18.length) {
+    } else if (25 < password.length) {
         $("#loginError p").replaceWith("<p>Password too long... <br> Maximum is 25 characters</p>");
         $("#loginError").fadeIn();
-    } else if (_0x225e18.trim().toLowerCase() == _0x98f7b1.trim().toLowerCase()) {
+    } else if (password.trim().toLowerCase() == username.trim().toLowerCase()) {
         $("#loginError p").replaceWith("<p>Password cannot be the same as username.<br> Please choose a different password</p>");
         $("#loginError").fadeIn();
     } else {
-        _0x5abe84 = md5(_0x225e18);
-        _0x225e18 = decodeURIComponent((new RegExp("[?|&]in=([^&;]+?)(&|#|;|$)").exec(location.search) || [null, ''])[1].replace(/\+/g, "%20")) || null || '';
-        _0x6eb05c = decodeURIComponent((new RegExp("[?|&]ref=([^&;]+?)(&|#|;|$)").exec(location.search) || [null, ''])[1].replace(/\+/g, "%20")) || null || '';
-        _0x98f7b1 = _0x98f7b1;
-        _0x5abe84 = _0x5abe84;
-        _0x14af91 = _0x14af91;
-        _0x225e18 = _0x225e18;
-        _0x6eb05c = _0x6eb05c;
-        if (isReady()) {
-            if ((_0x225e18 = parseInt(_0x225e18) || 0) < 0) {
-                _0x225e18 = 0;
-            }
-            if ((_0x6eb05c = parseInt(_0x6eb05c) || 0) < 0) {
-                _0x6eb05c = 0;
-            }
-            new PacketWriter(15 + 2 * _0x98f7b1.length + 2 * _0x5abe84.length + 2 * _0x14af91.length).setUint8(3).setString(_0x98f7b1).setUint16(0).setString(_0x5abe84).setUint16(0).setString(_0x14af91).setUint16(0).setUint32(_0x225e18).setUint32(_0x6eb05c).send();
-        }
+        password = md5(password);
+        const params = new URLSearchParams(location.search);
+        const inParam = parseInt(params.get('in')) || 0;
+        const refParam = parseInt(params.get('ref')) || 0;
+        if (isReady()) new PacketWriter(15 + 2 * username.length + 2 * password.length + 2 * email.length)
+            .setUint8(3)
+            .setString(username).setUint16(0)
+            .setString(password).setUint16(0)
+            .setString(email).setUint16(0)
+            .setUint32(inParam)
+            .setUint32(refParam)
+            .send();
     }
 }
 
@@ -12001,23 +11995,23 @@ if (!window.requestAnimationFrame) {
     };
 }
 $(function() {
-    function _0xe579d8(_0x5c1fe3) {
-        var _0x5669f1 = _0x5c1fe3.onclick || _0x5c1fe3.onmousedown || _0x5c1fe3.onmouseup || _0x5c1fe3.onkeydown || _0x5c1fe3.onkeyup || _0x5c1fe3.onkeypress || _0x5c1fe3.oninput || _0x5c1fe3.onchange || _0x5c1fe3.onfocus || _0x5c1fe3.onblur || _0x5c1fe3.onfocusin || _0x5c1fe3.onfocusout;
-        if (_0x5669f1) {
-            _0x5c1fe3.onclick = _0x5c1fe3.onmousedown = _0x5c1fe3.onmouseup = _0x5c1fe3.onkeydown = _0x5c1fe3.onkeyup = _0x5c1fe3.onkeypress = _0x5c1fe3.oninput = _0x5c1fe3.onchange = _0x5c1fe3.onfocus = _0x5c1fe3.onblur = _0x5c1fe3.onfocusin = _0x5c1fe3.onfocusout = function() {};
+    function removeExistingOnHandlers(e) {
+        const hasHandlers = e.onclick || e.onmousedown || e.onmouseup || e.onkeydown || e.onkeyup || e.onkeypress || e.oninput || e.onchange || e.onfocus || e.onblur || e.onfocusin || e.onfocusout;
+        if (hasHandlers) {
+            e.onclick = e.onmousedown = e.onmouseup = e.onkeydown = e.onkeyup = e.onkeypress = e.oninput = e.onchange = e.onfocus = e.onblur = e.onfocusin = e.onfocusout = function() {};
         }
-        return _0x5669f1;
+        return hasHandlers;
     }
 
-    function _0x3efb70(_0x400305) {
-        if (_0xe579d8(_0x4142f2) || _0xe579d8(_0x163879) || _0xe579d8(_0x1a021f)) {
+    function _0x3efb70(event) {
+        if (removeExistingOnHandlers(_0x4142f2) || removeExistingOnHandlers(_0x163879) || removeExistingOnHandlers(_0x1a021f)) {
             _0x4142f2.value = _0x163879.value = '';
         }
-        _0x400305.stopImmediatePropagation();
+        event.stopImmediatePropagation();
     }
 
-    function _0x1023c6(_0x5bc22f) {
-        _0x5bc22f.stopImmediatePropagation();
+    function _0x1023c6(event) {
+        event.stopImmediatePropagation();
     }
     var _0x4142f2;
     var _0x163879;
@@ -12036,20 +12030,23 @@ $(function() {
     _0x4142f2.addEventListener("input", _0x3efb70, true);
     _0x163879.addEventListener("input", _0x3efb70, true);
     _0x1a021f.addEventListener("click", function(_0x1b56b6) {
-        if (!_0xe579d8(_0x1a021f)) {
+        if (!removeExistingOnHandlers(_0x1a021f)) {
             login(_0x4142f2.value, _0x163879.value, 0);
         }
         _0x1b56b6.stopImmediatePropagation();
     }, true);
     _0x481985.addEventListener("click", function(_0x1c75fc) {
-        if (!_0xe579d8(_0x481985)) {
-            _0x571cb3(document.getElementById("regUsername").value, document.getElementById("regPassword").value, document.getElementById("regPassword").value, document.getElementById("regEmail").value);
-        }
+        if (!removeExistingOnHandlers(_0x481985)) register(
+            document.getElementById("regUsername").value,
+            document.getElementById("regPassword").value, // a bit dumb
+            document.getElementById("regPassword").value,
+            document.getElementById("regEmail").value
+        );
         _0x1c75fc.stopImmediatePropagation();
         return false;
     }, true);
     _0x5f313e.addEventListener("click", function(_0x2b2cd4) {
-        if (!_0xe579d8(_0x5f313e)) {
+        if (!removeExistingOnHandlers(_0x5f313e)) {
             sendSignal(5);
             loginPassword = loginUsername = '';
             _0x522c0e();
