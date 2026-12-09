@@ -2593,250 +2593,253 @@ function _0x215896() {
         }
         _0xe31aef = 0;
     }
-    if (_0x4cb089 && _0x2332bb && ((() => {
-            var _0x1afc1f = gameSettings.sChatSize ? 25 : 15;
-            var _0x4f2a5f;
-            var _0x546ce1;
-            var _0x8e2e84 = ~~(Math.max(_0x1afc1f * Math.min(1.6 * clientHeight, clientWidth, 1400) / 1400, 8) + 0.5);
-            var _0x5952c4 = _0x8e2e84 / _0x1afc1f;
-            var _0x1ee7cb = Math.min(12, Math.max(~~((clientHeight - 132) / ~~(20 * _0x5952c4 + 0.5)), 3));
-            var _0x2f227f = [];
-            var _0x47744f = chatMessages.length;
-            var _0x74f54b = 0;
-            var _0x5b2664 = 0;
-            var _0x232de1 = 0;
-            var _0x290625 = 0;
-            var _0x11e944 = gameSettings.sDark ? "#F5F6CE" : "#444444";
-            b72 = gameSettings.sDark ? "#ff8100" : "#c96d0e";
-            b73 = gameSettings.sDark ? "#9fc5e8" : "#6fa8dc";
-            if (gameSettings.sChat && 0 < _0x47744f) {
-                _0x44020a.font = _0x8e2e84 + "px Ubuntu, serif";
-                var emojis;
-                var parsedMessage;
-                var _0xb4b953;
-                for (var _0x461e7e = 0; _0x461e7e < _0x47744f; _0x461e7e++) {
-                    (_0x53a19d = chatMessages[_0x461e7e]).filter = !(0 != _0xd835b8 && (_0xd835b8 != _0x53a19d.category || 1 != _0xd835b8 && '' != _0x1723aa && _0x1723aa.toLowerCase() != _0x53a19d.name.toLowerCase() && _0x1723aa.toLowerCase() != _0x53a19d.receiver.toLowerCase()) || _0x53a19d.uid != randomMD5 && _0x2f707e[_0x53a19d.uid] || _0x53a19d.iid != randomMD5 && _0x538120[_0x53a19d.iid]);
-                    if (_0x53a19d.filter) {
-                        _0x5b2664++;
-                    }
-                    if (null == _0x53a19d.cache) {
-                        emojis = [];
-                        _0x587292 = [];
-                        _0xb4b953 = (parsedMessage = ": ").length;
-                        if (_0x53a19d.shout) {
-                            parsedMessage += _0x53a19d.message;
-                        } else {
-                            parsedMessage += _0x53a19d.message.replace(emoRegExp, function(_0x458e26, _0x328eaf) {
-                                emojis.push({
-                                    pos: _0x328eaf + _0xb4b953,
-                                    index: emoMapIndex[_0x458e26],
-                                    x0: 0
-                                });
-                                _0xb4b953 += 5 - _0x458e26.length;
-                                return "     ";
+    if (_0x4cb089 && _0x2332bb) {
+        var _0x1afc1f = gameSettings.sChatSize ? 25 : 15;
+        var _0x4f2a5f;
+        var _0x546ce1;
+        var _0x8e2e84 = ~~(Math.max(_0x1afc1f * Math.min(1.6 * clientHeight, clientWidth, 1400) / 1400, 8) + 0.5);
+        var _0x5952c4 = _0x8e2e84 / _0x1afc1f;
+        var _0x1ee7cb = Math.min(12, Math.max(~~((clientHeight - 132) / ~~(20 * _0x5952c4 + 0.5)), 3));
+        var _0x2f227f = [];
+        var _0x47744f = chatMessages.length;
+        var _0x74f54b = 0;
+        var _0x5b2664 = 0;
+        var _0x232de1 = 0;
+        var _0x290625 = 0;
+        var _0x11e944 = gameSettings.sDark ? "#F5F6CE" : "#444444";
+        b72 = gameSettings.sDark ? "#ff8100" : "#c96d0e";
+        b73 = gameSettings.sDark ? "#9fc5e8" : "#6fa8dc";
+        if (gameSettings.sChat && 0 < _0x47744f) {
+            _0x44020a.font = _0x8e2e84 + "px Ubuntu, serif";
+            var emojis;
+            var parsedMessage;
+            var _0xb4b953;
+            for (var _0x461e7e = 0; _0x461e7e < _0x47744f; _0x461e7e++) {
+                (_0x53a19d = chatMessages[_0x461e7e]).filter = !(0 != _0xd835b8 && (_0xd835b8 != _0x53a19d.category || 1 != _0xd835b8 && '' != _0x1723aa && _0x1723aa.toLowerCase() != _0x53a19d.name.toLowerCase() && _0x1723aa.toLowerCase() != _0x53a19d.receiver.toLowerCase()) || _0x53a19d.uid != randomMD5 && _0x2f707e[_0x53a19d.uid] || _0x53a19d.iid != randomMD5 && _0x538120[_0x53a19d.iid]);
+                if (_0x53a19d.filter) {
+                    _0x5b2664++;
+                }
+                if (null == _0x53a19d.cache) {
+                    emojis = [];
+                    _0x587292 = [];
+                    _0xb4b953 = (parsedMessage = ": ").length;
+                    if (_0x53a19d.shout) {
+                        parsedMessage += _0x53a19d.message;
+                    } else {
+                        parsedMessage += _0x53a19d.message.replace(emoRegExp, function(_0x458e26, _0x328eaf) {
+                            emojis.push({
+                                pos: _0x328eaf + _0xb4b953,
+                                index: emoMapIndex[_0x458e26],
+                                x0: 0
                             });
-                        }
-                        if (2 == _0x53a19d.shout) {
-                            _0x587292.push(13);
-                        } else if (_0x53a19d.shout) {
-                            _0x587292.push(0);
-                        }
-                        if (4 == _0x53a19d.category) _0x587292.push(14);
-                        if (!(1 != _0x53a19d.category && 2 != _0x53a19d.category)) _0x587292.push(1 == _0x53a19d.category ? 1 : 2);
-                        if (!(1 != _0x53a19d.moderator && 2 != _0x53a19d.moderator)) _0x587292.push(1 == _0x53a19d.moderator ? 4 : 3);
-                        if (_0x53a19d.goldMember) _0x587292.push(5);
-                        if (_0x53a19d.donator) _0x587292.push(1 == _0x53a19d.donator ? 6 : 2 == _0x53a19d.donator ? 7 : 4 == _0x53a19d.donator ? 11 : 5 == _0x53a19d.donator ? 12 : 6 == _0x53a19d.donator ? 15 : 8);
-                        if (_0x53a19d.yt) _0x587292.push(9);
-                        if (_0x53a19d.touchUser) _0x587292.push(10);
-                        _0x53a19d.cache = {
-                            displayName: _0x53a19d.name,
-                            parsedMessage,
-                            emo: emojis,
-                            icons: _0x587292,
-                            width0: 0,
-                            width1: 0,
-                            width2: 0,
-                            clip1: false,
-                            color2: '',
-                            scale: _0x5952c4,
-                            dpr: _0x358119,
-                            hovered: false,
-                            selected: false,
-                            complete: false,
-                            canvas: null,
-                            ctx: null,
-                            drawn: 0,
-                            needsRedraw: true
-                        };
-                    }
-                }
-                _0x290625 = _0x1ee7cb < _0x5b2664 ? (1 - _0x190280) * (_0x5b2664 - _0x1ee7cb) : (_0x190280 = 1, 0);
-                for (_0x461e7e = _0x47744f - 1; 0 <= _0x461e7e; _0x461e7e--) {
-                    var _0x53a19d = chatMessages[_0x461e7e];
-                    if (_0x53a19d.filter && ~~_0x290625 <= ++_0x232de1 - 1) {
-                        var _0x56941e = _0x53a19d.cache;
-                        _0x4f2a5f = _0x56941e.hovered;
-                        _0x546ce1 = _0x56941e.selected;
-                        _0x56941e.hovered = _0x53a19d === hoveredMessage;
-                        _0x56941e.selected = _0x53a19d === selectedMessage;
-                        if (null == _0x56941e.canvas) {
-                            _0x56941e.canvas = document.createElement("canvas");
-                            _0x56941e.ctx = _0x56941e.canvas.getContext("2d");
-                            _0x56941e.needsRedraw = true;
-                        } else {
-                            _0x56941e.needsRedraw = _0x56941e.drawn < 3 || !_0x56941e.complete || _0x56941e.color2 != _0x11e944 || _0x56941e.drawn % 30 == 0 || _0x56941e.hovered != _0x4f2a5f || _0x56941e.selected != _0x546ce1 || _0x56941e.canvas.width < ~~(Math.min(_0x56941e.width0 + _0x56941e.width1 + _0x56941e.width2, clientWidth - 10) * _0x358119 + 0.5) || 0.001 < Math.abs(_0x56941e.scale - _0x5952c4) || 0.001 < Math.abs(_0x56941e.dpr - _0x358119);
-                        }
-                        if (_0x56941e.needsRedraw) {
-                            var _0x4e5846 = 0;
-                            for (var _0x5b4ab7 = _0x56941e.emo; _0x4e5846 < _0x5b4ab7.length; _0x4e5846++) {
-                                (_0x366a09 = _0x5b4ab7[_0x4e5846]).x0 = _0x44020a.measureText(_0x56941e.parsedMessage.substring(0, _0x366a09.pos)).width;
-                            }
-                            _0x56941e.canvas.height = Math.max(~~(23 * _0x5952c4 * _0x358119 + 0.5), 1);
-                            _0x56941e.width0 = _0x56941e.icons.length * ~~(22 * _0x5952c4 + 0.5);
-                            _0x56941e.width1 = ~~((_0x56941e.displayName ? _0x44020a.measureText(_0x56941e.displayName).width + 6 * _0x5952c4 : 2 * _0x5952c4) + 0.5);
-                            if (_0x56941e.width1 > ~~(400 * _0x5952c4)) {
-                                _0x56941e.width1 = ~~(400 * _0x5952c4);
-                                _0x56941e.clip1 = true;
-                            }
-                            _0x56941e.width2 = ~~(_0x44020a.measureText(_0x56941e.parsedMessage).width + 6 * _0x5952c4 + 0.5);
-                            if (0 == _0x56941e.icons[0]) {
-                                _0x56941e.color2 = b72;
-                            } else if (13 == _0x56941e.icons[0]) {
-                                _0x56941e.color2 = b73;
-                            } else {
-                                _0x56941e.color2 = _0x11e944;
-                            }
-                            _0x56941e.scale = _0x5952c4;
-                            _0x56941e.dpr = _0x358119;
-                        }
-                        if (_0x74f54b < _0x56941e.width0 + _0x56941e.width1 + _0x56941e.width2) {
-                            _0x74f54b = _0x56941e.width0 + _0x56941e.width1 + _0x56941e.width2;
-                        }
-                        _0x2f227f.push(_0x53a19d);
-                        if (_0x1ee7cb + (0 < _0x290625 ? 1 : 0) <= _0x2f227f.length) {
-                            break;
-                        }
-                    }
-                }
-                _0x232de1 = _0x2f227f.length;
-            }
-            messageBoxes = [];
-            if (0 < _0x232de1) {
-                var _0x506009;
-                var _0x1b74ba;
-                var _0x2d4b3a = Math.min(_0x232de1, _0x1ee7cb);
-                var _0x1afc1f = _0x1ee7cb < _0x5b2664;
-                _0x4f2a5f = Math.min(_0x74f54b, clientWidth - (_0x1afc1f ? 25 : 10));
-                _0x546ce1 = _0x2d4b3a * ~~(20 * _0x5952c4 + 0.5) + ~~(4 * _0x5952c4 + 0.5);
-                _0x4110a1.width = Math.max(~~(_0x4f2a5f * _0x358119 + 0.5), 1);
-                _0x4110a1.height = Math.max(~~(_0x546ce1 * _0x358119 + 0.5), 1);
-                _0x4110a1.style.width = _0x4f2a5f + "px";
-                _0x4110a1.style.height = _0x546ce1 + "px";
-                _0x290625 %= 1;
-                if (_0x1afc1f) {
-                    _0x1afc1f = _0x365042;
-                    _0x506009 = _0x50ced8;
-                    _0x1b74ba = _0x46411c;
-                    _0x365042 = _0x546ce1;
-                    _0x50ced8 = Math.clamp(_0x1ee7cb / _0x5b2664 * _0x365042 - 2, 20, Math.max(_0x365042 - 2, 0));
-                    _0x46411c = Math.max((1 - _0x190280) * (_0x365042 - _0x50ced8 - 2), 0);
-                    if (_0x544018) {
-                        _0x194e11 += _0x1b74ba - _0x46411c - (1 - _0x190280) * (_0x50ced8 - _0x506009);
-                    }
-                    _0x43e0d0 = (_0x1ee7cb - 1) / _0x5b2664 * _0x365042;
-                    if (_0x1afc1f != _0x365042) {
-                        _0x11f3e0.style.height = _0x365042 + "px";
-                    }
-                    if (_0x506009 != _0x50ced8) {
-                        _0x243c1f.style.height = _0x50ced8 + "px";
-                    }
-                    if (_0x1b74ba != _0x46411c) {
-                        _0x243c1f.style.bottom = _0x46411c + "px";
-                    }
-                    if (!_0x666805) {
-                        $("#chtContent").addClass("scrollbar");
-                        _0x666805 = true;
-                    }
-                } else if (_0x666805) {
-                    $("#chtContent").removeClass("scrollbar");
-                    _0x666805 = false;
-                }
-                _0x44020a.globalAlpha = gameSettings.sDark ? 0.8 : 0.95;
-                for (_0x461e7e = 0; _0x461e7e < _0x232de1; _0x461e7e++) {
-                    if ((_0x56941e = (_0x53a19d = _0x2f227f[_0x461e7e]).cache).needsRedraw) {
-                        _0x56941e.canvas.width = Math.max(~~(Math.min(_0x56941e.width0 + _0x56941e.width1 + _0x56941e.width2, clientWidth - 10) * _0x358119 + 0.5), 1);
-                        _0x56941e.complete = true;
-                        var _0x20347b;
-                        var _0x4f84bc = _0x56941e.ctx;
-                        _0x4f84bc.scale(_0x358119, _0x358119);
-                        if (_0x56941e.hovered || _0x56941e.selected) {
-                            _0x4f84bc.globalAlpha = _0x56941e.selected ? 0.9 : 0.4;
-                            _0x4f84bc.fillStyle = "#999999";
-                            _0x4f84bc.fillRect(0, 0, ~~(Math.max(_0x56941e.width0 + _0x56941e.width1 + _0x5952c4, 10 * _0x5952c4) + 0.5), ~~(23 * _0x5952c4 + 0.5));
-                        }
-                        _0x4f84bc.font = _0x8e2e84 + "px Ubuntu";
-                        _0x4f84bc.globalAlpha = 1;
-                        if (0 < _0x56941e.icons.length) {
-                            if ((_0x20347b = chaticonsImage) && _0x20347b.complete && 0 != _0x20347b.width) {
-                                var _0x4e5846 = 0;
-                                for (var _0x587292 = _0x56941e.icons; _0x4e5846 < _0x587292.length; _0x4e5846++) {
-                                    _0x4f84bc.drawImage(_0x20347b, 20 * _0x587292[_0x4e5846], 0, 20, 20, ~~(2 * _0x5952c4 + 0.5) + _0x4e5846 * ~~(22 * _0x5952c4 + 0.5), 0, ~~(20 * _0x5952c4 + 0.5), ~~(20 * _0x5952c4 + 0.5));
-                                }
-                            } else {
-                                _0x56941e.complete = false;
-                            }
-                        }
-                        _0x4f84bc.lineWidth = 3 * _0x5952c4;
-                        _0x4f84bc.strokeStyle = "#000000";
-                        _0x4f84bc.fillStyle = _0x53a19d.color;
-                        if (_0x56941e.clip1) {
-                            _0x4f84bc.save();
-                            _0x4f84bc.beginPath();
-                            _0x4f84bc.rect(_0x56941e.width0, 0, _0x56941e.width1, ~~(23 * _0x5952c4 + 0.5));
-                            _0x4f84bc.clip();
-                        }
-                        _0x4f84bc.strokeText(_0x56941e.displayName, _0x56941e.width0 + ~~(3 * _0x5952c4 + 0.5), ~~(17 * _0x5952c4 + 0.5));
-                        _0x4f84bc.fillText(_0x56941e.displayName, _0x56941e.width0 + ~~(3 * _0x5952c4 + 0.5), ~~(17 * _0x5952c4 + 0.5));
-                        if (_0x56941e.clip1) {
-                            _0x4f84bc.restore();
-                        }
-                        _0x4f84bc.fillStyle = _0x56941e.color2;
-                        _0x4f84bc.fillText(_0x56941e.parsedMessage, _0x56941e.width0 + _0x56941e.width1 + ~~(3 * _0x5952c4 + 0.5), ~~(17 * _0x5952c4 + 0.5));
-                        if (0 < _0x56941e.emo.length) {
-                            if ((_0x20347b = emojisheetEmotes) && _0x20347b.complete && 0 != _0x20347b.width) {
-                                _0x4e5846 = 0;
-                                for (_0x5b4ab7 = _0x56941e.emo; _0x4e5846 < _0x5b4ab7.length; _0x4e5846++) {
-                                    var _0x366a09 = _0x5b4ab7[_0x4e5846];
-                                    _0x4f84bc.drawImage(_0x20347b, _0x366a09.index % 8 * 20, 20 * ~~(_0x366a09.index / 8), 20, 20, ~~(_0x56941e.width0 + _0x56941e.width1 + 2 * _0x5952c4 + _0x366a09.x0 + 0.5), 0, ~~(20 * _0x5952c4 + 0.5), ~~(20 * _0x5952c4 + 0.5));
-                                }
-                            } else {
-                                _0x56941e.complete = false;
-                            }
-                        }
-                    }
-                    _0x56941e.drawn++;
-                    _0x4f2a5f = ~~(20 * _0x5952c4 + 0.5) * (_0x2d4b3a - _0x461e7e - 1) + ~~(~~(20 * _0x5952c4 + 0.5) * _0x290625 + 0.5);
-                    _0x44020a.drawImage(_0x56941e.canvas, 0, ~~(_0x4f2a5f * _0x358119 + 0.5));
-                    if (_0x53a19d.selectable) {
-                        messageBoxes.push({
-                            ch: _0x53a19d,
-                            x0: 0,
-                            y0: _0x4f2a5f + _0x5952c4,
-                            x1: Math.max(_0x56941e.width0 + _0x56941e.width1 + _0x5952c4, 10 * _0x5952c4),
-                            y1: _0x4f2a5f + 21 * _0x5952c4
+                            _0xb4b953 += 5 - _0x458e26.length;
+                            return "     ";
                         });
                     }
+                    if (2 == _0x53a19d.shout) {
+                        _0x587292.push(13);
+                    } else if (_0x53a19d.shout) {
+                        _0x587292.push(0);
+                    }
+                    if (4 == _0x53a19d.category) _0x587292.push(14);
+                    if (!(1 != _0x53a19d.category && 2 != _0x53a19d.category)) _0x587292.push(1 == _0x53a19d.category ? 1 : 2);
+                    if (!(1 != _0x53a19d.moderator && 2 != _0x53a19d.moderator)) _0x587292.push(1 == _0x53a19d.moderator ? 4 : 3);
+                    if (_0x53a19d.goldMember) _0x587292.push(5);
+                    if (_0x53a19d.donator) _0x587292.push(1 == _0x53a19d.donator ? 6 : 2 == _0x53a19d.donator ? 7 : 4 == _0x53a19d.donator ? 11 : 5 == _0x53a19d.donator ? 12 : 6 == _0x53a19d.donator ? 15 : 8);
+                    if (_0x53a19d.yt) _0x587292.push(9);
+                    if (_0x53a19d.touchUser) _0x587292.push(10);
+                    _0x53a19d.cache = {
+                        displayName: _0x53a19d.name,
+                        parsedMessage,
+                        emo: emojis,
+                        icons: _0x587292,
+                        width0: 0,
+                        width1: 0,
+                        width2: 0,
+                        clip1: false,
+                        color2: '',
+                        scale: _0x5952c4,
+                        dpr: _0x358119,
+                        hovered: false,
+                        selected: false,
+                        complete: false,
+                        canvas: null,
+                        ctx: null,
+                        drawn: 0,
+                        needsRedraw: true
+                    };
                 }
-                if (!_0x43df7f) {
-                    $("#chtContent").show();
-                    _0x43df7f = true;
-                }
-            } else if (_0x43df7f) {
-                $("#chtContent").hide();
-                _0x43df7f = false;
             }
-        })(), _0x4cb089 = false, hoveredMessage) && hoveredMessage !== _0x191230(_0x36887a, _0x19f1c7)) {
-        _0x4cb089 = !(hoveredMessage = null);
+            _0x290625 = _0x1ee7cb < _0x5b2664 ? (1 - _0x190280) * (_0x5b2664 - _0x1ee7cb) : (_0x190280 = 1, 0);
+            for (_0x461e7e = _0x47744f - 1; 0 <= _0x461e7e; _0x461e7e--) {
+                var _0x53a19d = chatMessages[_0x461e7e];
+                if (_0x53a19d.filter && ~~_0x290625 <= ++_0x232de1 - 1) {
+                    var _0x56941e = _0x53a19d.cache;
+                    _0x4f2a5f = _0x56941e.hovered;
+                    _0x546ce1 = _0x56941e.selected;
+                    _0x56941e.hovered = _0x53a19d === hoveredMessage;
+                    _0x56941e.selected = _0x53a19d === selectedMessage;
+                    if (null == _0x56941e.canvas) {
+                        _0x56941e.canvas = document.createElement("canvas");
+                        _0x56941e.ctx = _0x56941e.canvas.getContext("2d");
+                        _0x56941e.needsRedraw = true;
+                    } else {
+                        _0x56941e.needsRedraw = _0x56941e.drawn < 3 || !_0x56941e.complete || _0x56941e.color2 != _0x11e944 || _0x56941e.drawn % 30 == 0 || _0x56941e.hovered != _0x4f2a5f || _0x56941e.selected != _0x546ce1 || _0x56941e.canvas.width < ~~(Math.min(_0x56941e.width0 + _0x56941e.width1 + _0x56941e.width2, clientWidth - 10) * _0x358119 + 0.5) || 0.001 < Math.abs(_0x56941e.scale - _0x5952c4) || 0.001 < Math.abs(_0x56941e.dpr - _0x358119);
+                    }
+                    if (_0x56941e.needsRedraw) {
+                        var _0x4e5846 = 0;
+                        for (var _0x5b4ab7 = _0x56941e.emo; _0x4e5846 < _0x5b4ab7.length; _0x4e5846++) {
+                            (_0x366a09 = _0x5b4ab7[_0x4e5846]).x0 = _0x44020a.measureText(_0x56941e.parsedMessage.substring(0, _0x366a09.pos)).width;
+                        }
+                        _0x56941e.canvas.height = Math.max(~~(23 * _0x5952c4 * _0x358119 + 0.5), 1);
+                        _0x56941e.width0 = _0x56941e.icons.length * ~~(22 * _0x5952c4 + 0.5);
+                        _0x56941e.width1 = ~~((_0x56941e.displayName ? _0x44020a.measureText(_0x56941e.displayName).width + 6 * _0x5952c4 : 2 * _0x5952c4) + 0.5);
+                        if (_0x56941e.width1 > ~~(400 * _0x5952c4)) {
+                            _0x56941e.width1 = ~~(400 * _0x5952c4);
+                            _0x56941e.clip1 = true;
+                        }
+                        _0x56941e.width2 = ~~(_0x44020a.measureText(_0x56941e.parsedMessage).width + 6 * _0x5952c4 + 0.5);
+                        if (0 == _0x56941e.icons[0]) {
+                            _0x56941e.color2 = b72;
+                        } else if (13 == _0x56941e.icons[0]) {
+                            _0x56941e.color2 = b73;
+                        } else {
+                            _0x56941e.color2 = _0x11e944;
+                        }
+                        _0x56941e.scale = _0x5952c4;
+                        _0x56941e.dpr = _0x358119;
+                    }
+                    if (_0x74f54b < _0x56941e.width0 + _0x56941e.width1 + _0x56941e.width2) {
+                        _0x74f54b = _0x56941e.width0 + _0x56941e.width1 + _0x56941e.width2;
+                    }
+                    _0x2f227f.push(_0x53a19d);
+                    if (_0x1ee7cb + (0 < _0x290625 ? 1 : 0) <= _0x2f227f.length) {
+                        break;
+                    }
+                }
+            }
+            _0x232de1 = _0x2f227f.length;
+        }
+        messageBoxes = [];
+        if (0 < _0x232de1) {
+            var _0x506009;
+            var _0x1b74ba;
+            var _0x2d4b3a = Math.min(_0x232de1, _0x1ee7cb);
+            var _0x1afc1f = _0x1ee7cb < _0x5b2664;
+            _0x4f2a5f = Math.min(_0x74f54b, clientWidth - (_0x1afc1f ? 25 : 10));
+            _0x546ce1 = _0x2d4b3a * ~~(20 * _0x5952c4 + 0.5) + ~~(4 * _0x5952c4 + 0.5);
+            _0x4110a1.width = Math.max(~~(_0x4f2a5f * _0x358119 + 0.5), 1);
+            _0x4110a1.height = Math.max(~~(_0x546ce1 * _0x358119 + 0.5), 1);
+            _0x4110a1.style.width = _0x4f2a5f + "px";
+            _0x4110a1.style.height = _0x546ce1 + "px";
+            _0x290625 %= 1;
+            if (_0x1afc1f) {
+                _0x1afc1f = _0x365042;
+                _0x506009 = _0x50ced8;
+                _0x1b74ba = _0x46411c;
+                _0x365042 = _0x546ce1;
+                _0x50ced8 = Math.clamp(_0x1ee7cb / _0x5b2664 * _0x365042 - 2, 20, Math.max(_0x365042 - 2, 0));
+                _0x46411c = Math.max((1 - _0x190280) * (_0x365042 - _0x50ced8 - 2), 0);
+                if (_0x544018) {
+                    _0x194e11 += _0x1b74ba - _0x46411c - (1 - _0x190280) * (_0x50ced8 - _0x506009);
+                }
+                _0x43e0d0 = (_0x1ee7cb - 1) / _0x5b2664 * _0x365042;
+                if (_0x1afc1f != _0x365042) {
+                    _0x11f3e0.style.height = _0x365042 + "px";
+                }
+                if (_0x506009 != _0x50ced8) {
+                    _0x243c1f.style.height = _0x50ced8 + "px";
+                }
+                if (_0x1b74ba != _0x46411c) {
+                    _0x243c1f.style.bottom = _0x46411c + "px";
+                }
+                if (!_0x666805) {
+                    $("#chtContent").addClass("scrollbar");
+                    _0x666805 = true;
+                }
+            } else if (_0x666805) {
+                $("#chtContent").removeClass("scrollbar");
+                _0x666805 = false;
+            }
+            _0x44020a.globalAlpha = gameSettings.sDark ? 0.8 : 0.95;
+            for (_0x461e7e = 0; _0x461e7e < _0x232de1; _0x461e7e++) {
+                if ((_0x56941e = (_0x53a19d = _0x2f227f[_0x461e7e]).cache).needsRedraw) {
+                    _0x56941e.canvas.width = Math.max(~~(Math.min(_0x56941e.width0 + _0x56941e.width1 + _0x56941e.width2, clientWidth - 10) * _0x358119 + 0.5), 1);
+                    _0x56941e.complete = true;
+                    var _0x20347b;
+                    var _0x4f84bc = _0x56941e.ctx;
+                    _0x4f84bc.scale(_0x358119, _0x358119);
+                    if (_0x56941e.hovered || _0x56941e.selected) {
+                        _0x4f84bc.globalAlpha = _0x56941e.selected ? 0.9 : 0.4;
+                        _0x4f84bc.fillStyle = "#999999";
+                        _0x4f84bc.fillRect(0, 0, ~~(Math.max(_0x56941e.width0 + _0x56941e.width1 + _0x5952c4, 10 * _0x5952c4) + 0.5), ~~(23 * _0x5952c4 + 0.5));
+                    }
+                    _0x4f84bc.font = _0x8e2e84 + "px Ubuntu";
+                    _0x4f84bc.globalAlpha = 1;
+                    if (0 < _0x56941e.icons.length) {
+                        if ((_0x20347b = chaticonsImage) && _0x20347b.complete && 0 != _0x20347b.width) {
+                            var _0x4e5846 = 0;
+                            for (var _0x587292 = _0x56941e.icons; _0x4e5846 < _0x587292.length; _0x4e5846++) {
+                                _0x4f84bc.drawImage(_0x20347b, 20 * _0x587292[_0x4e5846], 0, 20, 20, ~~(2 * _0x5952c4 + 0.5) + _0x4e5846 * ~~(22 * _0x5952c4 + 0.5), 0, ~~(20 * _0x5952c4 + 0.5), ~~(20 * _0x5952c4 + 0.5));
+                            }
+                        } else {
+                            _0x56941e.complete = false;
+                        }
+                    }
+                    _0x4f84bc.lineWidth = 3 * _0x5952c4;
+                    _0x4f84bc.strokeStyle = "#000000";
+                    _0x4f84bc.fillStyle = _0x53a19d.color;
+                    if (_0x56941e.clip1) {
+                        _0x4f84bc.save();
+                        _0x4f84bc.beginPath();
+                        _0x4f84bc.rect(_0x56941e.width0, 0, _0x56941e.width1, ~~(23 * _0x5952c4 + 0.5));
+                        _0x4f84bc.clip();
+                    }
+                    _0x4f84bc.strokeText(_0x56941e.displayName, _0x56941e.width0 + ~~(3 * _0x5952c4 + 0.5), ~~(17 * _0x5952c4 + 0.5));
+                    _0x4f84bc.fillText(_0x56941e.displayName, _0x56941e.width0 + ~~(3 * _0x5952c4 + 0.5), ~~(17 * _0x5952c4 + 0.5));
+                    if (_0x56941e.clip1) {
+                        _0x4f84bc.restore();
+                    }
+                    _0x4f84bc.fillStyle = _0x56941e.color2;
+                    _0x4f84bc.fillText(_0x56941e.parsedMessage, _0x56941e.width0 + _0x56941e.width1 + ~~(3 * _0x5952c4 + 0.5), ~~(17 * _0x5952c4 + 0.5));
+                    if (0 < _0x56941e.emo.length) {
+                        if ((_0x20347b = emojisheetEmotes) && _0x20347b.complete && 0 != _0x20347b.width) {
+                            _0x4e5846 = 0;
+                            for (_0x5b4ab7 = _0x56941e.emo; _0x4e5846 < _0x5b4ab7.length; _0x4e5846++) {
+                                var _0x366a09 = _0x5b4ab7[_0x4e5846];
+                                _0x4f84bc.drawImage(_0x20347b, _0x366a09.index % 8 * 20, 20 * ~~(_0x366a09.index / 8), 20, 20, ~~(_0x56941e.width0 + _0x56941e.width1 + 2 * _0x5952c4 + _0x366a09.x0 + 0.5), 0, ~~(20 * _0x5952c4 + 0.5), ~~(20 * _0x5952c4 + 0.5));
+                            }
+                        } else {
+                            _0x56941e.complete = false;
+                        }
+                    }
+                }
+                _0x56941e.drawn++;
+                _0x4f2a5f = ~~(20 * _0x5952c4 + 0.5) * (_0x2d4b3a - _0x461e7e - 1) + ~~(~~(20 * _0x5952c4 + 0.5) * _0x290625 + 0.5);
+                _0x44020a.drawImage(_0x56941e.canvas, 0, ~~(_0x4f2a5f * _0x358119 + 0.5));
+                if (_0x53a19d.selectable) {
+                    messageBoxes.push({
+                        ch: _0x53a19d,
+                        x0: 0,
+                        y0: _0x4f2a5f + _0x5952c4,
+                        x1: Math.max(_0x56941e.width0 + _0x56941e.width1 + _0x5952c4, 10 * _0x5952c4),
+                        y1: _0x4f2a5f + 21 * _0x5952c4
+                    });
+                }
+            }
+            if (!_0x43df7f) {
+                $("#chtContent").show();
+                _0x43df7f = true;
+            }
+        } else if (_0x43df7f) {
+            $("#chtContent").hide();
+            _0x43df7f = false;
+        }
+        _0x4cb089 = false;
+        if (hoveredMessage && hoveredMessage !== _0x191230(_0x36887a, _0x19f1c7)) {
+            hoveredMessage = null;
+            _0x4cb089 = true;
+        }
     }
     var _0x3a579c;
     var _0x243b5e = gameCtx.globalAlpha = 1;
@@ -5283,26 +5286,44 @@ function wsOnMessage(_0x2ba470) {
         case 11:
             var _0x50a1de = pkt.getUint16();
             var _0x37d117 = {};
-            for (let _0x3c5438 = 0; _0x3c5438 < _0x50a1de; _0x3c5438++) {
-                var _0x37f254 = pkt.getUint32();
-                var _0x5c6537 = allCells[_0x37f254] || _0x37d117[_0x37f254];
-                var _0x2242da = allCells[pkt.getUint32()];
-                if (_0x2242da && (_0x5c6537 ? (_0x2242da.destroy(true), _0x2242da.ox = _0x2242da.x, _0x2242da.oy = _0x2242da.y, _0x2242da.oSize = _0x2242da.size, _0x5c6537 !== _0x2242da && (_0x2242da.hx = _0x5c6537.x, _0x2242da.hy = _0x5c6537.y), _0x2242da.nSize = _0x2242da.size, _0x2242da.updateTime = currentFrameTime, _0x5c6537.isCloaked && !_0x5c6537.ownCell && 0 === _0x2242da.type && _0x2242da.pid !== _0x5c6537.pid && (_0x5c6537.clearAnimation(16), _0x5c6537.setAnimation({
-                        id: 16,
-                        start: playerEmotes[16].time(),
-                        received: ++_0x57f5d0
-                    }))) : _0x2242da.destroy(false), 1 !== _0x2242da.type)) {
-                    _0x37d117[_0x37f254] = _0x2242da;
+            for (let i = 0; i < _0x50a1de; i++) {
+                const cellId = pkt.getUint32();
+                const cell = allCells[cellId] || _0x37d117[cellId];
+                const other = allCells[pkt.getUint32()];
+                if (other) {
+                    if (cell) {
+                        other.destroy(true);
+                        other.ox = other.x;
+                        other.oy = other.y;
+                        other.oSize = other.size;
+                        if (cell !== other) {
+                            other.hx = cell.x;
+                            other.hy = cell.y;
+                        }
+                        other.nSize = other.size;
+                        other.updateTime = currentFrameTime;
+                        if (cell.isCloaked && !cell.ownCell && 0 === other.type && other.pid !== cell.pid) {
+                            cell.clearAnimation(16);
+                            cell.setAnimation({
+                                id: 16,
+                                start: playerEmotes[16].time(),
+                                received: ++_0x57f5d0
+                            });
+                        }
+                    } else {
+                        other.destroy(false)
+                    }
+                    if (1 !== other.type)
+                        _0x37d117[cellId] = other;
                 }
             }
             break;
         case 12:
             _0x50a1de = pkt.getUint32();
-            for (let _0x5b952f = 0; _0x5b952f < _0x50a1de; _0x5b952f++) {
-                var _0x51781b = allCells[pkt.getUint32()];
-                if (null != _0x51781b) {
-                    _0x51781b.destroy(false);
-                }
+            for (let i = 0; i < _0x50a1de; i++) {
+                const cell = allCells[pkt.getUint32()];
+                if (null != cell)
+                    cell.destroy(false);
             }
             if (_0x29246b && 0 === mainPlayerCells.length)
                 onPlayerDeath();
