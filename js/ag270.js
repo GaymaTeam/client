@@ -631,19 +631,19 @@ window.onload = function() {
     _0x492d1e.addEventListener("contextmenu", _0x3169a6, false);
     _0x4110a1.oncontextmenu = _0x491923;
     _0x4110a1.onmouseover = _0x4110a1.onmousemove = function(_0x528b00) {
-        if (_0x10e53d && _0x10e53d !== _0x191230(_0x528b00.clientX, _0x528b00.clientY)) {
-            _0x4cb089 = !(_0x10e53d = null);
+        if (hoveredMessage && hoveredMessage !== _0x191230(_0x528b00.clientX, _0x528b00.clientY)) {
+            _0x4cb089 = !(hoveredMessage = null);
         }
         _0xe31aef = currentFrameTime + 200;
     };
     _0x4110a1.onmousedown = function(_0x323b3f) {
-        if (!(0 != _0x323b3f.button || inOverlay || (!isSpectating && 1 != _0x47ccce || _0x191230(_0x323b3f.clientX, _0x323b3f.clientY) || (1 == _0x47ccce && _0xed8399(_0x323b3f), !isSpectating) || _0xed8399(_0x323b3f), _0x10e53d))) {
+        if (!(0 != _0x323b3f.button || inOverlay || (!isSpectating && 1 != _0x47ccce || _0x191230(_0x323b3f.clientX, _0x323b3f.clientY) || (1 == _0x47ccce && _0xed8399(_0x323b3f), !isSpectating) || _0xed8399(_0x323b3f), hoveredMessage))) {
             _0xe31aef = currentFrameTime;
         }
     };
     _0x4110a1.onmouseout = function() {
-        if (_0x10e53d) {
-            _0x4cb089 = !(_0x10e53d = null);
+        if (hoveredMessage) {
+            _0x4cb089 = !(hoveredMessage = null);
         }
         _0xe31aef = 0;
     };
@@ -1169,29 +1169,28 @@ function _0x42b2d5() {
     }
 }
 
-function _0x191230(_0x5b7ebf, _0x3c2fed) {
-    var _0x627fa6 = null;
+function _0x191230(x, y) {
+    let foundBox = null;
     if (!inOverlay) {
-        var _0x39db36 = $("#chtCanvas").offset();
-        if (_0x39db36) {
-            _0x5b7ebf -= _0x39db36.left;
-            _0x3c2fed -= _0x39db36.top;
+        const o = $("#chtCanvas").offset();
+        if (o) {
+            x -= o.left;
+            y -= o.top;
         }
-        for (var _0x42d2f9 = 0; _0x42d2f9 < _0x1937c1.length; _0x42d2f9++) {
-            var _0x56c33e = _0x1937c1[_0x42d2f9];
-            if (_0x5b7ebf >= _0x56c33e.x0 && _0x3c2fed >= _0x56c33e.y0 && _0x5b7ebf <= _0x56c33e.x1 && _0x3c2fed <= _0x56c33e.y1) {
-                _0x627fa6 = _0x56c33e.ch;
+        for (const box of messageBoxes) {
+            if (x >= box.x0 && y >= box.y0 && x <= box.x1 && y <= box.y1) {
+                foundBox = box.ch;
                 break;
             }
         }
     }
-    return _0x627fa6;
+    return foundBox;
 }
 
 function _0x491923(_0x4c7278) {
     var _0x203d30;
     if (!inOverlay && (_0x203d30 = selectedMessage, selectedMessage = _0x191230(_0x4c7278.clientX, _0x4c7278.clientY), _0x203d30 || selectedMessage)) {
-        _0x4cb089 = !(_0x10e53d = null);
+        _0x4cb089 = !(hoveredMessage = null);
     }
 }
 
@@ -2587,8 +2586,8 @@ function _0x215896() {
     if (0 != _0xe31aef && _0xe31aef <= currentFrameTime) {
         _0x243b5e = _0x36887a;
         _0x4d7270 = _0x19f1c7;
-        if (!(inOverlay || _0x10e53d || selectedMessage)) {
-            if (_0x10e53d = _0x191230(_0x243b5e, _0x4d7270)) {
+        if (!(inOverlay || hoveredMessage || selectedMessage)) {
+            if (hoveredMessage = _0x191230(_0x243b5e, _0x4d7270)) {
                 _0x4cb089 = true;
             }
         }
@@ -2678,7 +2677,7 @@ function _0x215896() {
                         var _0x56941e = _0x53a19d.cache;
                         _0x4f2a5f = _0x56941e.hovered;
                         _0x546ce1 = _0x56941e.selected;
-                        _0x56941e.hovered = _0x53a19d === _0x10e53d;
+                        _0x56941e.hovered = _0x53a19d === hoveredMessage;
                         _0x56941e.selected = _0x53a19d === selectedMessage;
                         if (null == _0x56941e.canvas) {
                             _0x56941e.canvas = document.createElement("canvas");
@@ -2721,7 +2720,7 @@ function _0x215896() {
                 }
                 _0x232de1 = _0x2f227f.length;
             }
-            _0x1937c1 = [];
+            messageBoxes = [];
             if (0 < _0x232de1) {
                 var _0x506009;
                 var _0x1b74ba;
@@ -2819,7 +2818,7 @@ function _0x215896() {
                     _0x4f2a5f = ~~(20 * _0x5952c4 + 0.5) * (_0x2d4b3a - _0x461e7e - 1) + ~~(~~(20 * _0x5952c4 + 0.5) * _0x290625 + 0.5);
                     _0x44020a.drawImage(_0x56941e.canvas, 0, ~~(_0x4f2a5f * _0x358119 + 0.5));
                     if (_0x53a19d.selectable) {
-                        _0x1937c1.push({
+                        messageBoxes.push({
                             ch: _0x53a19d,
                             x0: 0,
                             y0: _0x4f2a5f + _0x5952c4,
@@ -2836,8 +2835,8 @@ function _0x215896() {
                 $("#chtContent").hide();
                 _0x43df7f = false;
             }
-        })(), _0x4cb089 = false, _0x10e53d) && _0x10e53d !== _0x191230(_0x36887a, _0x19f1c7)) {
-        _0x4cb089 = !(_0x10e53d = null);
+        })(), _0x4cb089 = false, hoveredMessage) && hoveredMessage !== _0x191230(_0x36887a, _0x19f1c7)) {
+        _0x4cb089 = !(hoveredMessage = null);
     }
     var _0x3a579c;
     var _0x243b5e = gameCtx.globalAlpha = 1;
@@ -9056,13 +9055,13 @@ function _0x17c18f(_0x567d41, _0x1b12ca) {
     }
 }
 
-function _0x3c6fac(_0x4bd4a8) {
-    if (_0x4bd4a8.synthetic) {
+function _0x3c6fac(e) {
+    if (e.synthetic) {
         return false;
     }
     if (!inOverlay) {
-        _0x36887a = _0x4bd4a8.clientX;
-        _0x19f1c7 = _0x4bd4a8.clientY;
+        _0x36887a = e.clientX;
+        _0x19f1c7 = e.clientY;
         _0x368208();
         if (ddEnabled) {
             _0x34f96a = _0x36887a;
@@ -9369,9 +9368,9 @@ var _0x190280 = 1;
 var _0x194e11 = 0;
 var _0x43e0d0 = 0;
 var _0xe31aef = 0;
-var _0x10e53d = null;
+var hoveredMessage = null;
 var selectedMessage = null;
-var _0x1937c1 = [];
+var messageBoxes = [];
 var _0x5e5c13 = [];
 var _0x2f707e = {};
 var _0x538120 = {};
