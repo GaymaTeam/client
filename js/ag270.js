@@ -312,7 +312,7 @@ window.onload = function() {
     outerDash.style = 'flex-wrap:nowrap';
     outerDash.firstElementChild.style = 'width:-webkit-fill-available';
     outerDash.lastElementChild.style = '';
-    document.querySelector('.username').style = 'overflow:clip';
+    document.querySelector('.username').style = 'overflow:clip;user-select:text;';
 
     windowIsLoaded = true;
     _0x4eac2b.focus();
