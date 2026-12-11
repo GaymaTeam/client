@@ -8303,6 +8303,7 @@ function _0x41e1d9() {
 function _0xb03f97() {
     var _0x4351d6;
     if (gameSettings.sFixedZoom) {
+        _0x41e1d9();
         _0x423e1a *= (gameSettings.fixedZoomScale = _0xd28f67) / (0.2 * _0x585560());
     } else {
         gameSettings.fixedZoomScale = 1;
