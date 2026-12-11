@@ -9513,7 +9513,7 @@ function timeFormat(s) {
 
 function _0x11c620() {
     var _0x461b23;
-    if (null != window.localStorage.userSettings && (undefined !== (_0x461b23 = JSON.parse(window.localStorage.userSettings)).sAPInv && (allowPartyInvite = _0x461b23.sAPInv), undefined !== _0x461b23.sAPAni && (allowPartyAnimations = _0x461b23.sAPAni), undefined !== _0x461b23.sAuFdEn && (autoFeedEnabled = _0x461b23.sAuFdEn), undefined !== _0x461b23.sGldNickEnabled && (gldNickEnabled = _0x461b23.sGldNickEnabled), undefined !== _0x461b23.sGldCrownEnabled && (gldCrownEnabled = _0x461b23.sGldCrownEnabled), undefined !== _0x461b23.sLargeRenderDistance && (largeRenderDistance = _0x461b23.sLargeRenderDistance), undefined !== _0x461b23.sMinionSkins && (minionSkins = _0x461b23.sMinionSkins), undefined !== _0x461b23.sVideoAdsEnabled && (videoAdsEnabled = _0x461b23.sVideoAdsEnabled), undefined !== _0x461b23.sModIconEnabled && (modIconEnabled = _0x461b23.sModIconEnabled), undefined !== _0x461b23.sIconDRankEnabled && (iconDRankEnabled = _0x461b23.sIconDRankEnabled), undefined !== _0x461b23.sIconYTEnabled && (iconYTEnabled = _0x461b23.sIconYTEnabled), undefined !== _0x461b23.sGreenNameEnabled && (greenNameEnabled = _0x461b23.sGreenNameEnabled), undefined !== _0x461b23.sBlueNameEnabled && (blueNameEnabled = _0x461b23.sBlueNameEnabled), undefined !== _0x461b23.sOrangeNameEnabled && (orangeNameEnabled = _0x461b23.sOrangeNameEnabled), undefined !== _0x461b23.sRedNameEnabled && (redNameEnabled = _0x461b23.sRedNameEnabled), undefined !== _0x461b23.sBlackNameEnabled && (blackNameEnabled = _0x461b23.sBlackNameEnabled), undefined !== _0x461b23.sCustomColorNameEnabled)) {
+    if (null != window.localStorage["userSettings" + _0x107e7f.toString()] && (undefined !== (_0x461b23 = JSON.parse(window.localStorage["userSettings" + _0x107e7f.toString()])).sAPInv && (allowPartyInvite = _0x461b23.sAPInv), undefined !== _0x461b23.sAPAni && (allowPartyAnimations = _0x461b23.sAPAni), undefined !== _0x461b23.sAuFdEn && (autoFeedEnabled = _0x461b23.sAuFdEn), undefined !== _0x461b23.sGldNickEnabled && (gldNickEnabled = _0x461b23.sGldNickEnabled), undefined !== _0x461b23.sGldCrownEnabled && (gldCrownEnabled = _0x461b23.sGldCrownEnabled), undefined !== _0x461b23.sLargeRenderDistance && (largeRenderDistance = _0x461b23.sLargeRenderDistance), undefined !== _0x461b23.sMinionSkins && (minionSkins = _0x461b23.sMinionSkins), undefined !== _0x461b23.sVideoAdsEnabled && (videoAdsEnabled = _0x461b23.sVideoAdsEnabled), undefined !== _0x461b23.sModIconEnabled && (modIconEnabled = _0x461b23.sModIconEnabled), undefined !== _0x461b23.sIconDRankEnabled && (iconDRankEnabled = _0x461b23.sIconDRankEnabled), undefined !== _0x461b23.sIconYTEnabled && (iconYTEnabled = _0x461b23.sIconYTEnabled), undefined !== _0x461b23.sGreenNameEnabled && (greenNameEnabled = _0x461b23.sGreenNameEnabled), undefined !== _0x461b23.sBlueNameEnabled && (blueNameEnabled = _0x461b23.sBlueNameEnabled), undefined !== _0x461b23.sOrangeNameEnabled && (orangeNameEnabled = _0x461b23.sOrangeNameEnabled), undefined !== _0x461b23.sRedNameEnabled && (redNameEnabled = _0x461b23.sRedNameEnabled), undefined !== _0x461b23.sBlackNameEnabled && (blackNameEnabled = _0x461b23.sBlackNameEnabled), undefined !== _0x461b23.sCustomColorNameEnabled)) {
         customColorNameEnabled = _0x461b23.sCustomColorNameEnabled;
     }
     canChangeSetting = false;
@@ -9535,7 +9535,7 @@ function _0x11c620() {
     setBlackName(blackNameEnabled);
     setCustomColorName(customColorNameEnabled);
     canChangeSetting = true;
-    if (null == window.localStorage.userSettings) {
+    if (null == window.localStorage["userSettings" + _0x107e7f.toString()]) {
         _0x161cd2();
     }
 }
@@ -9563,7 +9563,7 @@ function _0x161cd2() {
         if (can_red_name)          _0x44a2c1.sRedNameEnabled = redNameEnabled;
         if (can_black_name)        _0x44a2c1.sBlackNameEnabled = blackNameEnabled;
         if (can_custom_color_name) _0x44a2c1.sCustomColorNameEnabled = customColorNameEnabled;
-        window.localStorage.userSettings = JSON.stringify(_0x44a2c1);
+        window.localStorage["userSettings" + _0x107e7f.toString()] = JSON.stringify(_0x44a2c1);
     }
 }
 
