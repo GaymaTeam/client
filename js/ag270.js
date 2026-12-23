@@ -2175,7 +2175,6 @@ function onPlayerDeath() {
     _0x1fc846 = true;
     inOverlay = true;
     currentNickname = null;
-    sendSignal(14);
 }
 
 function _0x5f12f2() {
