@@ -3,10 +3,7 @@
 - using normal ws.send bans (adds 2 fake bytes inside mouse packet)
 */
 
-// TODO: remove chat canvas
-// TODO: remove leaderboard canvas
-// FIXME: localStorage.ag218 is also a ban factor
-// FIXME: user settings arent saved to storage
+// TODO: remove chat and leaderboard canvas
 
 const FRAMERATE = 1000 / 60;
 const BACKGROUND_DARK = { r: 17, g: 17, b: 17 };
